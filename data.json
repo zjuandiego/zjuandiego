@@ -1,296 +1,155 @@
 {
-  "hero": {
-    "title": "Diseño con movimiento, historias con propósito.",
-    "subtitle": "Soy diseñador gráfico y productor multimedia especializado en motion graphics con After Effects: animación de interfaces, rigs con expresiones y piezas de marca que se sienten vivas."
+  "site": {
+    "name": "Juan Jaramillo",
+    "availability": {
+      "open": true,
+      "label": { "es": "Disponible para proyectos freelance", "en": "Available for freelance projects" },
+      "closedLabel": { "es": "Agenda completa por ahora", "en": "Fully booked for now" }
+    },
+    "email": "",
+    "formEndpoint": "https://formspree.io/f/xnpawopr",
+    "socials": [
+      { "name": "YouTube", "handle": "@naumotion", "url": "https://www.youtube.com/@naumotion" },
+      { "name": "Vimeo", "handle": "Juan Jaramillo", "url": "https://vimeo.com/user185148199" }
+    ],
+    "photo": "",
+    "cv": ""
   },
-  "about": {
-    "text": "Llevo más de tres años trabajando como freelance en motion graphics, con foco en Motion Graphics, expresiones avanzadas. También he trabajado en proyectos de agencia simulada, liderando la parte de diseño multimedia: logos animados, cortinillas y piezas para TV."
+  "showreel": {
+    "title": { "es": "Spot — Folder House", "en": "Spot — Folder House" },
+    "video": { "provider": "vimeo", "id": "1220368873" },
+    "duration": 63
   },
-  "footerName": "Juan Jaramillo",
-  "formEndpoint": "https://formspree.io/f/xnpawopr",
-  "cvUrl": "",
-  "services": [
-    {
-      "title": "Motion Graphics",
-      "desc": "Animación de piezas de marca, spots y contenido para redes con ritmo y storytelling visual.",
-      "icon": "reel"
-    },
-    {
-      "title": "Motion UI",
-      "desc": "Microinteracciones y transiciones de interfaz que hacen sentir un producto vivo y pulido.",
-      "icon": "cursor"
-    },
-    {
-      "title": "Identidad animada",
-      "desc": "Logos animados, cortinillas y sistemas de marca en movimiento, listos para cualquier plataforma.",
-      "icon": "spark"
-    },
-    {
-      "title": "Modelado 3D",
-      "desc": "Objetos y escenas en Blender para piezas publicitarias con volumen y textura real.",
-      "icon": "cube"
-    }
-  ],
-  "faq": [
-    {
-      "q": "¿Cuánto tiempo toma un proyecto de motion graphics?",
-      "a": "Depende de la complejidad, pero una pieza de 15–30 segundos con rigging y expresiones suele tomar entre 5 y 10 días hábiles, desde el guion técnico hasta la entrega final."
-    },
-    {
-      "q": "¿Cuántas rondas de revisión incluyen tus proyectos?",
-      "a": "Cada proyecto incluye dos rondas de ajustes sobre el storyboard y dos sobre la animación final, para asegurar que el resultado se ajuste a lo que necesitas."
-    },
-    {
-      "q": "¿En qué formatos entregas los archivos finales?",
-      "a": "Entrego en el formato y relación de aspecto que tu plataforma necesite (MP4, MOV, GIF, WebM), además del proyecto fuente si lo requieres."
-    },
-    {
-      "q": "¿Trabajas con equipos y agencias, o solo directo con marcas?",
-      "a": "Ambos: he trabajado como freelance independiente y también integrado a equipos de agencia, colaborando con diseñadores, editores y equipos de cuentas."
-    }
-  ],
-  "stats": [
-    {
-      "value": "3+",
-      "label": "Años de experiencia freelance"
-    },
-    {
-      "value": "40+",
-      "label": "Piezas de motion entregadas"
-    },
-    {
-      "value": "12",
-      "label": "Rigs y sistemas de expresiones construidos"
-    },
-    {
-      "value": "100%",
-      "label": "Formatos listos para cada plataforma"
-    }
-  ],
-  "tools": [
-    {
-      "name": "After Effects",
-      "detail": "Expresiones · Rigging · Motion UI",
-      "grade": "grade-a"
-    },
-    {
-      "name": "Illustrator",
-      "detail": "Diseño de assets vectoriales",
-      "grade": "grade-b"
-    },
-    {
-      "name": "Premiere Pro",
-      "detail": "Edición, ritmo y color",
-      "grade": "grade-c"
-    },
-    {
-      "name": "Blender",
-      "detail": "Modelado 3D y render",
-      "grade": "grade-d"
-    }
-  ],
-  "availability": {
-    "status": "Disponible para proyectos freelance",
-    "text": "Trabajo remoto con estudios, agencias y marcas. Cupo abierto para animación de marca, motion UI y piezas 3D."
-  },
-  "process": [
-    {
-      "step": "01",
-      "title": "Concepto & Storyboard",
-      "desc": "Defino la narrativa visual: guion técnico, planos y ritmo antes de abrir After Effects."
-    },
-    {
-      "step": "02",
-      "title": "Rigging & Controladores",
-      "desc": "Construyo rigs basados en controladores y jerarquías null para animar rápido y de forma no destructiva."
-    },
-    {
-      "step": "03",
-      "title": "Animación & Expresiones",
-      "desc": "Doy vida al movimiento con expresiones (spring, wiggle, easing) y principios de animación clásica."
-    },
-    {
-      "step": "04",
-      "title": "Render & Entrega",
-      "desc": "Exporto en los formatos y relaciones de aspecto que cada plataforma necesita, listo para publicar."
-    }
-  ],
-  "skills": [
-    {
-      "name": "After Effects",
-      "val": "Expresiones · Rigging"
-    },
-    {
-      "name": "Motion Graphics",
-      "val": "Microinteracciones"
-    },
-    {
-      "name": "Video Editor",
-      "val": "Marca · Storyboard"
-    },
-    {
-      "name": "Herramientas",
-      "val": "Illustrator · Premiere"
-    }
-  ],
-  "contact": [
-    {
-      "k": "Instagram",
-      "v": "@tuusuario",
-      "link": "https://instagram.com/"
-    },
-    {
-      "k": "Behance",
-      "v": "behance.net/tuusuario",
-      "link": "https://behance.net/"
-    }
+  "categories": [
+    { "id": "motion-graphics", "label": { "es": "Motion Graphics", "en": "Motion Graphics" } },
+    { "id": "e-learning", "label": { "es": "E-learning", "en": "E-learning" } },
+    { "id": "videos-explicativos", "label": { "es": "Videos explicativos", "en": "Explainer videos" } },
+    { "id": "animacion-2d", "label": { "es": "Animación 2D", "en": "2D animation" } },
+    { "id": "animacion-3d", "label": { "es": "3D", "en": "3D" } },
+    { "id": "motion-ui", "label": { "es": "Motion UI", "en": "Motion UI" } },
+    { "id": "reels", "label": { "es": "Reels", "en": "Reels" } }
   ],
   "projects": [
     {
-      "id": "p9",
-      "title": "Reel vertical — [Edita este título]",
-      "cat": "Motion Graphics · Reels",
-      "tc": "00:00",
+      "slug": "flyer-ryan-castro",
+      "title": { "es": "Motion Flyer — Ryan Castro", "en": "Motion Flyer — Ryan Castro" },
+      "cats": ["motion-graphics", "reels"],
+      "year": "2026",
+      "duration": 22,
       "orientation": "vertical",
-      "img": "",
-      "video": "https://youtube.com/shorts/vN3xEb74ne8",
-      "link": "",
-      "desc": "Reel vertical para redes sociales. Edita esta descripción con el detalle real del proyecto (marca, herramientas, objetivo).",
-      "tags": [
-        "After Effects",
-        "Motion Graphics"
-      ]
+      "accent": "#FF6A2B",
+      "video": { "provider": "youtube", "id": "vN3xEb74ne8" },
+      "frames": ["ryan-castro-3", "ryan-castro-1", "ryan-castro-2"],
+      "cover": "ryan-castro-3",
+      "focus": "50% 26%",
+      "desc": {
+        "es": "Flyer animado en formato vertical: la ciudad, la fecha y el nombre del artista entran en secuencia hasta componer el cartel final.",
+        "en": "Vertical animated flyer: the city, the date and the artist's name enter in sequence until they compose the final poster."
+      },
+      "tools": ["After Effects"]
     },
     {
-      "id": "p1",
-      "title": "Spot — Folder House",
-      "cat": "Motion Graphics",
-      "tc": "2026",
-      "featured": true,
-      "img": "Spot.png.png",
-      "video": "https://vimeo.com/1220368873",
-      "link": "",
-      "desc": "Concepto de animación de spot para agencia estudiantil (Folder House), con edición de video y Motion Graphics.",
-      "tags": [
-        "After Effects",
-        "Premiere",
-        "Storyboard"
-      ],
-      "orientation": "horizontal"
-    },
-    {
-      "id": "p2",
-      "title": "Animación de logo - Folder House",
-      "cat": "Motion Graphics",
-      "tc": "00:45",
-      "img": "Folder.png",
-      "video": "https://vimeo.com/1220371791",
-      "link": "",
-      "desc": "Video explicativo con assets SVG animados en After Effects y capas de profundidad parallax.",
-      "tags": [
-        "After Effects",
-        "Expresiones",
-        "Illustrator"
-      ],
-      "orientation": "horizontal"
-    },
-    {
-      "id": "p3",
-      "title": "Motion graphics y frustración digital en UX",
-      "cat": "Investigación · UI Motion",
-      "tc": "2026",
-      "img": "https://picsum.photos/seed/uxresearch/800/500",
-      "video": "https://www-ccv.adobe.io/v1/player/ccv/GcbK4jZGD78/embed?api_key=behance1&bgcolor=%23191919",
-      "link": "",
-      "desc": "Investigación académica sobre cómo la animación de microinteracciones y transiciones de estado reduce la fricción percibida en interfaces digitales.",
-      "tags": [
-        "UX Research",
-        "Motion UI"
-      ],
-      "orientation": "horizontal"
-    },
-    {
-      "id": "p4",
-      "title": "Food cart 3D — inspirado en FLDSMDFR",
-      "cat": "Diseño 3D · Blender",
-      "tc": "2026",
-      "img": "https://picsum.photos/seed/foodcart3d/800/500",
-      "video": "",
-      "link": "",
-      "desc": "Modelado de un carrito de comida en Blender, explorando formas orgánicas inspiradas en el universo de Cloudy with a Chance of Meatballs.",
-      "tags": [
-        "Blender",
-        "Modelado 3D"
-      ],
-      "orientation": "horizontal"
-    },
-    {
-      "id": "p6",
-      "title": "Reel vertical — [Edita este título]",
-      "cat": "Motion Graphics · Reels",
-      "tc": "00:00",
+      "slug": "logo-folder-house",
+      "title": { "es": "Animación de logo — Folder House", "en": "Logo animation — Folder House" },
+      "cats": ["motion-graphics", "reels"],
+      "year": "2026",
+      "duration": 18,
       "orientation": "vertical",
-      "img": "",
-      "video": "https://youtube.com/shorts/bRnl3bcc-FM",
-      "link": "",
-      "desc": "Reel vertical para redes sociales. Edita esta descripción con el detalle real del proyecto (marca, herramientas, objetivo).",
-      "tags": [
-        "After Effects",
-        "Motion Graphics"
-      ]
+      "accent": "#B79BFF",
+      "video": { "provider": "youtube", "id": "bRnl3bcc-FM" },
+      "frames": ["logo-folder-house-3", "logo-folder-house-2", "logo-folder-house-1"],
+      "cover": "logo-folder-house-2",
+      "desc": {
+        "es": "Animación de logo con assets SVG en After Effects y capas de profundidad parallax.",
+        "en": "Logo animation built from SVG assets in After Effects, with layered parallax depth."
+      },
+      "tools": ["After Effects", "Illustrator"]
     },
     {
-      "id": "p7",
-      "title": "Reel vertical — [Edita este título]",
-      "cat": "Motion Graphics · Reels",
-      "tc": "00:00",
-      "orientation": "vertical",
-      "img": "",
-      "video": "https://youtube.com/shorts/YPA9uknDBac",
-      "link": "",
-      "desc": "Reel vertical para redes sociales. Edita esta descripción con el detalle real del proyecto (marca, herramientas, objetivo).",
-      "tags": [
-        "After Effects",
-        "Motion Graphics"
-      ]
+      "slug": "spot-folder-house",
+      "title": { "es": "Spot — Folder House", "en": "Spot — Folder House" },
+      "cats": ["motion-graphics"],
+      "size": "full",
+      "year": "2026",
+      "duration": 63,
+      "orientation": "horizontal",
+      "accent": "#E9A36B",
+      "video": { "provider": "vimeo", "id": "1220368873" },
+      "frames": ["spot-folder-house-1", "spot-folder-house-2", "spot-folder-house-3", "spot-folder-house-4"],
+      "cover": "spot-folder-house-1",
+      "desc": {
+        "es": "Concepto de spot para la agencia estudiantil Folder House, con edición de video y motion graphics.",
+        "en": "Spot concept for the student agency Folder House, combining video editing and motion graphics."
+      },
+      "tools": ["After Effects", "Premiere Pro"]
     },
     {
-      "id": "p8",
-      "title": "Reel vertical — [Edita este título]",
-      "cat": "Motion Graphics · Reels",
-      "tc": "00:00",
+      "slug": "flyer-champions-league",
+      "title": { "es": "Motion Flyer — Champions League", "en": "Motion Flyer — Champions League" },
+      "cats": ["motion-graphics", "reels"],
+      "year": "2026",
+      "duration": 20,
       "orientation": "vertical",
-      "img": "",
-      "video": "https://youtube.com/shorts/BCi7bp3QDBg",
-      "link": "",
-      "desc": "Reel vertical para redes sociales. Edita esta descripción con el detalle real del proyecto (marca, herramientas, objetivo).",
-      "tags": [
-        "After Effects",
-        "Motion Graphics"
-      ]
+      "accent": "#FF4F86",
+      "video": { "provider": "youtube", "id": "BCi7bp3QDBg" },
+      "frames": ["champions-league-1", "champions-league-2", "champions-league-3"],
+      "cover": "champions-league-1",
+      "desc": {
+        "es": "Flyer animado vertical sobre una semifinal: escudos, jugador y trofeo organizados en una misma secuencia.",
+        "en": "Vertical animated flyer about a semi-final: crests, player and trophy arranged in a single sequence."
+      },
+      "tools": ["After Effects"]
+    },
+    {
+      "slug": "flyer-beele",
+      "title": { "es": "Motion Flyer — Beéle", "en": "Motion Flyer — Beéle" },
+      "cats": ["motion-graphics", "reels"],
+      "year": "2026",
+      "duration": 28,
+      "orientation": "vertical",
+      "accent": "#E07BFF",
+      "video": { "provider": "youtube", "id": "YPA9uknDBac" },
+      "frames": ["beele-2", "beele-1", "beele-3"],
+      "cover": "beele-2",
+      "desc": {
+        "es": "Flyer animado vertical con título tridimensional y cambios de ambiente. Prototipo visual: no corresponde a un evento oficial.",
+        "en": "Vertical animated flyer with a three-dimensional title and shifting moods. Visual prototype: not an official event."
+      },
+      "tools": ["After Effects"]
+    },
+    {
+      "slug": "frustracion-digital-ux",
+      "title": { "es": "Motion graphics y frustración digital en UX", "en": "Motion graphics and digital frustration in UX" },
+      "cats": ["motion-ui"],
+      "year": "2026",
+      "orientation": "horizontal",
+      "accent": "#8FD3FF",
+      "glyph": "ui",
+      "desc": {
+        "es": "Investigación académica sobre cómo la animación de microinteracciones y transiciones de estado reduce la fricción percibida en interfaces digitales.",
+        "en": "Academic research on how animated microinteractions and state transitions reduce perceived friction in digital interfaces."
+      },
+      "tags": ["UX Research", "Motion UI"]
+    },
+    {
+      "slug": "food-cart-3d",
+      "title": { "es": "Food cart 3D — inspirado en FLDSMDFR", "en": "3D food cart — inspired by FLDSMDFR" },
+      "cats": ["animacion-3d"],
+      "year": "2026",
+      "orientation": "horizontal",
+      "accent": "#FFD15C",
+      "glyph": "cube",
+      "desc": {
+        "es": "Modelado de un carrito de comida en Blender, explorando formas orgánicas inspiradas en el universo de Cloudy with a Chance of Meatballs.",
+        "en": "A food cart modelled in Blender, exploring organic shapes inspired by the world of Cloudy with a Chance of Meatballs."
+      },
+      "tools": ["Blender"]
     }
   ],
   "upcoming": [
-    {
-      "title": "Reel vertical para redes",
-      "cat": "Motion Graphics · Reels/Shorts",
-      "orientation": "vertical",
-      "eta": "En producción",
-      "desc": "Pieza vertical pensada para Instagram Reels y TikTok, con tipografía animada y cortes al ritmo de la música."
-    },
-    {
-      "title": "Spot horizontal de marca",
-      "cat": "Motion Graphics · TV/Web",
-      "orientation": "horizontal",
-      "eta": "Próximamente",
-      "desc": "Comercial en formato 16:9 con rigging de personaje y composición multicámara."
-    },
-    {
-      "title": "Historia animada — formato vertical",
-      "cat": "Identidad animada",
-      "orientation": "vertical",
-      "eta": "Próximamente",
-      "desc": "Serie de historias animadas en formato story, con sistema de marca en movimiento."
-    }
+    { "title": { "es": "Reel vertical para redes", "en": "Vertical reel for social media" }, "status": { "es": "En producción", "en": "In production" } },
+    { "title": { "es": "Spot horizontal de marca", "en": "Horizontal brand spot" }, "status": { "es": "Próximamente", "en": "Coming soon" } },
+    { "title": { "es": "Historia animada en formato vertical", "en": "Animated story in vertical format" }, "status": { "es": "Próximamente", "en": "Coming soon" } }
   ]
 }
+
