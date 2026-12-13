@@ -7,7 +7,7 @@ export const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matc
 
 const STR = {
   es: {
-    all: 'Todos', results: n => `${n} ${n === 1 ? 'proyecto' : 'proyectos'}`, playing: 'Reproducir', view: 'Ver', pause: 'Pausar', resume: 'Reanudar',
+    all: 'Todos', featured: 'Destacados', moreReels: n => `Ver los ${n} reels`, cta: '¿Qué ponemos en movimiento?', talk: 'Hablemos', results: n => `${n} ${n === 1 ? 'proyecto' : 'proyectos'}`, playing: 'Reproducir', view: 'Ver', pause: 'Pausar', resume: 'Reanudar',
     dataErr: 'No se pudieron cargar los proyectos. Recarga la página o míralos en YouTube.', playReel: t => `Reproducir ${t}`,
     menu: 'Menú', closeMenu: 'Cerrar',
     plPlay: 'Reproducir', plPause: 'Pausar', plMute: 'Silenciar', plUnmute: 'Activar sonido', plFull: 'Pantalla completa', plSeek: 'Posición del video', plTime: (a, b) => `${a} de ${b}`,
@@ -19,7 +19,7 @@ const STR = {
     prev: 'Anterior', next: 'Siguiente', notFound: 'Este proyecto no existe o cambió de dirección.', frame: (t, i) => `${t}, fotograma ${i}`
   },
   en: {
-    all: 'All', results: n => `${n} ${n === 1 ? 'project' : 'projects'}`, playing: 'Play', view: 'View', pause: 'Pause', resume: 'Resume',
+    all: 'All', featured: 'Featured', moreReels: n => `See all ${n} reels`, cta: 'What shall we set in motion?', talk: "Let's talk", results: n => `${n} ${n === 1 ? 'project' : 'projects'}`, playing: 'Play', view: 'View', pause: 'Pause', resume: 'Resume',
     dataErr: 'The projects could not be loaded. Reload the page or watch them on YouTube.', playReel: t => `Play ${t}`,
     menu: 'Menu', closeMenu: 'Close',
     plPlay: 'Play', plPause: 'Pause', plMute: 'Mute', plUnmute: 'Unmute', plFull: 'Full screen', plSeek: 'Video position', plTime: (a, b) => `${a} of ${b}`,
@@ -57,7 +57,10 @@ export async function applyLang() {
   document.documentElement.classList.remove('i18n-wait');
 }
 
-/* --- Datos --- */
+/* Cada proyecto con "page": true tiene archivo propio en /proyectos (así se comparte con su título e imagen). */
+/* Cada proyecto con "page": true tiene archivo propio en /proyectos, para compartirse con su título e imagen. */
+export const projectUrl = p => (p.page ? `proyectos/${p.slug}.html` : `proyecto.html?p=${p.slug}`);
+
 export async function getData() {
   const r = await fetch('data.json');
   if (!r.ok) throw new Error('data.json ' + r.status);

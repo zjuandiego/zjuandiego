@@ -32,6 +32,8 @@
   "projects": [
     {
       "slug": "flyer-ryan-castro",
+      "page": true,
+      "featured": true,
       "title": { "es": "Motion Flyer — Ryan Castro", "en": "Motion Flyer — Ryan Castro" },
       "cats": ["motion-graphics", "reels"],
       "year": "2026",
@@ -41,6 +43,7 @@
       "video": { "provider": "youtube", "id": "vN3xEb74ne8" },
       "frames": ["ryan-castro-3", "ryan-castro-1", "ryan-castro-2"],
       "cover": "ryan-castro-3",
+      "tone": "#562E23",
       "focus": "50% 26%",
       "desc": {
         "es": "Flyer animado en formato vertical: la ciudad, la fecha y el nombre del artista entran en secuencia hasta componer el cartel final.",
@@ -50,6 +53,8 @@
     },
     {
       "slug": "logo-folder-house",
+      "page": true,
+      "featured": true,
       "title": { "es": "Animación de logo — Folder House", "en": "Logo animation — Folder House" },
       "cats": ["motion-graphics", "reels"],
       "year": "2026",
@@ -59,6 +64,7 @@
       "video": { "provider": "youtube", "id": "bRnl3bcc-FM" },
       "frames": ["logo-folder-house-3", "logo-folder-house-2", "logo-folder-house-1"],
       "cover": "logo-folder-house-2",
+      "tone": "#DECADC",
       "desc": {
         "es": "Animación de logo con assets SVG en After Effects y capas de profundidad parallax.",
         "en": "Logo animation built from SVG assets in After Effects, with layered parallax depth."
@@ -67,6 +73,8 @@
     },
     {
       "slug": "spot-folder-house",
+      "page": true,
+      "featured": true,
       "title": { "es": "Spot — Folder House", "en": "Spot — Folder House" },
       "cats": ["motion-graphics"],
       "size": "full",
@@ -77,6 +85,7 @@
       "video": { "provider": "vimeo", "id": "1220368873" },
       "frames": ["spot-folder-house-1", "spot-folder-house-2", "spot-folder-house-3", "spot-folder-house-4"],
       "cover": "spot-folder-house-1",
+      "tone": "#322C26",
       "desc": {
         "es": "Concepto de spot para la agencia estudiantil Folder House, con edición de video y motion graphics.",
         "en": "Spot concept for the student agency Folder House, combining video editing and motion graphics."
@@ -84,24 +93,8 @@
       "tools": ["After Effects", "Premiere Pro"]
     },
     {
-      "slug": "flyer-champions-league",
-      "title": { "es": "Motion Flyer — Champions League", "en": "Motion Flyer — Champions League" },
-      "cats": ["motion-graphics", "reels"],
-      "year": "2026",
-      "duration": 20,
-      "orientation": "vertical",
-      "accent": "#FF4F86",
-      "video": { "provider": "youtube", "id": "BCi7bp3QDBg" },
-      "frames": ["champions-league-1", "champions-league-2", "champions-league-3"],
-      "cover": "champions-league-1",
-      "desc": {
-        "es": "Flyer animado vertical sobre una semifinal: escudos, jugador y trofeo organizados en una misma secuencia.",
-        "en": "Vertical animated flyer about a semi-final: crests, player and trophy arranged in a single sequence."
-      },
-      "tools": ["After Effects"]
-    },
-    {
       "slug": "flyer-beele",
+      "page": true,
       "title": { "es": "Motion Flyer — Beéle", "en": "Motion Flyer — Beéle" },
       "cats": ["motion-graphics", "reels"],
       "year": "2026",
@@ -111,6 +104,8 @@
       "video": { "provider": "youtube", "id": "YPA9uknDBac" },
       "frames": ["beele-2", "beele-1", "beele-3"],
       "cover": "beele-2",
+      "tone": "#917386",
+      "focus": "50% 65%",
       "desc": {
         "es": "Flyer animado vertical con título tridimensional y cambios de ambiente. Prototipo visual: no corresponde a un evento oficial.",
         "en": "Vertical animated flyer with a three-dimensional title and shifting moods. Visual prototype: not an official event."
@@ -118,7 +113,29 @@
       "tools": ["After Effects"]
     },
     {
+      "slug": "flyer-champions-league",
+      "page": true,
+      "title": { "es": "Motion Flyer — Champions League", "en": "Motion Flyer — Champions League" },
+      "cats": ["motion-graphics", "reels"],
+      "year": "2026",
+      "duration": 20,
+      "orientation": "vertical",
+      "accent": "#FF4F86",
+      "video": { "provider": "youtube", "id": "BCi7bp3QDBg" },
+      "frames": ["champions-league-1", "champions-league-2", "champions-league-3"],
+      "cover": "champions-league-1",
+      "tone": "#C96189",
+      "focus": "50% 57%",
+      "desc": {
+        "es": "Flyer animado vertical sobre una semifinal: escudos, jugador y trofeo organizados en una misma secuencia.",
+        "en": "Vertical animated flyer about a semi-final: crests, player and trophy arranged in a single sequence."
+      },
+      "tools": ["After Effects"]
+    },
+    {
       "slug": "frustracion-digital-ux",
+      "page": true,
+      "featured": true,
       "title": { "es": "Motion graphics y frustración digital en UX", "en": "Motion graphics and digital frustration in UX" },
       "cats": ["motion-ui"],
       "year": "2026",
@@ -133,6 +150,8 @@
     },
     {
       "slug": "food-cart-3d",
+      "page": true,
+      "featured": true,
       "title": { "es": "Food cart 3D — inspirado en FLDSMDFR", "en": "3D food cart — inspired by FLDSMDFR" },
       "cats": ["animacion-3d"],
       "year": "2026",
@@ -145,10 +164,5 @@
       },
       "tools": ["Blender"]
     }
-  ],
-  "upcoming": [
-    { "title": { "es": "Reel vertical para redes", "en": "Vertical reel for social media" }, "status": { "es": "En producción", "en": "In production" } },
-    { "title": { "es": "Spot horizontal de marca", "en": "Horizontal brand spot" }, "status": { "es": "Próximamente", "en": "Coming soon" } },
-    { "title": { "es": "Historia animada en formato vertical", "en": "Animated story in vertical format" }, "status": { "es": "Próximamente", "en": "Coming soon" } }
   ]
 }

@@ -133,7 +133,6 @@
     </div>
   </div>
   <ul class="rail" data-rail tabindex="0" aria-labelledby="reels-t"></ul>
-  <div class="wrap"><ul class="soon" data-soon></ul></div>
 </section>
 
 <!-- ============ SERVICIOS ============ -->
@@ -244,7 +243,9 @@
       <form class="form" data-form method="post" action="https://formspree.io/f/xnpawopr">
         <label><span data-i18n="fName">Nombre</span><input name="name" type="text" autocomplete="name" required></label>
         <label><span data-i18n="fMail">Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span data-i18n="fMsg">Cuéntame del proyecto</span><textarea name="message" rows="4" required></textarea></label>
+        <label><span data-i18n="fType">Tipo de proyecto</span><select name="tipo de proyecto" required><option value="" data-i18n="fPick">Elige una opción</option><option value="Motion Graphics">Motion Graphics</option><option value="Animación para e-learning" data-i18n="s2t">Animación para e-learning</option><option value="Video explicativo" data-i18n="s3t">Videos explicativos</option><option value="Animación 2D o 3D" data-i18n="s4t">Animación 2D y 3D</option><option value="Otro" data-i18n="fOther">Otro</option></select></label>
+        <label><span data-i18n="fDate">Fecha ideal de entrega (opcional)</span><input name="fecha ideal" type="date"></label>
+        <label class="full"><span data-i18n="fMsg">Cuéntame del proyecto</span><textarea name="message" rows="4" required></textarea></label>
         <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit" data-i18n="fSend">Enviar mensaje</button>
         <p class="form-s" role="status" data-form-s></p>

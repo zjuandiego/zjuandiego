@@ -1,9 +1,17 @@
-import { $, $$, s, tr, esc, mmss, img, GLYPH, lang, reduced, finePointer, applyLang, getData, initHead, initAvail } from './ui.js';
+import { $, $$, s, tr, esc, mmss, img, GLYPH, lang, reduced, finePointer, applyLang, getData, initHead, initAvail, projectUrl } from './ui.js';
 import { createPlayer, stopCurrent, autoPause } from './player.js';
 import { initHero } from './hero.js';
 
-const url = p => `proyecto.html?p=${p.slug}`;
-let data, cat = 'todos', view = 'grid';
+const url = projectUrl;
+let data, cat = 'destacados', view = 'grid';
+const inCat = (p, id) => id === 'todos' || (id === 'destacados' ? p.featured : p.cats.includes(id));
+
+/* Al volver desde un proyecto se recupera el punto exacto, el filtro y la vista. */
+const navType = performance.getEntriesByType('navigation')[0]?.type;
+let saved = null;
+try { if (navType === 'back_forward' || navType === 'reload') saved = JSON.parse(sessionStorage.getItem('jj-pos')); } catch (e) {}
+if (saved) history.scrollRestoration = 'manual';
+addEventListener('pagehide', () => { try { sessionStorage.setItem('jj-pos', JSON.stringify({ y: scrollY, cat })); } catch (e) {} });
 const refresh = () => window.ScrollTrigger?.refresh();
 
 /* ---------- Fotogramas que se recorren con el cursor ---------- */
@@ -44,14 +52,14 @@ function card(p, span) {
   const t = esc(tr(p.title)), v = p.orientation === 'vertical';
   if (!p.cover) return `<article class="card is-text" style="--span:${span};--accent:${p.accent}"><a href="${url(p)}">${GLYPH[p.glyph] || ''}<div class="card-t"><h3>${t}</h3><span class="yr">${esc(p.year)}</span><p class="ct">${esc(catLabel(p))}</p></div></a></article>`;
   const ar = !v ? '16/9' : span === 7 ? '1/1' : '4/5';
-  return `<article class="card" style="--span:${span};--accent:${p.accent};--ar:${ar};--fp:${p.focus || "50% 50%"}"><a href="${url(p)}" data-cursor="view" data-vt>
+  return `<article class="card" style="--span:${span};--accent:${p.accent};--ar:${ar};--fp:${p.focus || "50% 50%"};--tone:${p.tone || "#202024"}"><a href="${url(p)}" data-cursor="view" data-vt>
     <div class="card-m" data-slug="${p.slug}"><div class="stack">${img(p.cover, { v, sizes: `(max-width:700px) 100vw, ${Math.round(span / 12 * 100)}vw` })}</div>${p.video ? `<span class="chip"><i class="tri" aria-hidden="true"></i>${mmss(p.duration)}</span>` : ''}<i class="scrub" aria-hidden="true"></i></div>
     <div class="card-t"><h3>${t}</h3><span class="yr">${esc(p.year)}</span><p class="ct">${esc(catLabel(p))}</p></div></a></article>`;
 }
 const row = (p, i) => `<article class="row" style="--accent:${p.accent}" data-slug="${p.slug}"><a href="${url(p)}"><span class="n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${p.cover ? `<img class="th" src="img/${p.cover}-sm.webp" alt="" loading="lazy" width="72" height="72">` : '<span class="th" aria-hidden="true"></span>'}<h3>${esc(tr(p.title))}</h3><span class="ct">${esc(catLabel(p))}</span><span class="yr">${esc(p.year)}</span><span class="du">${p.video ? mmss(p.duration) : ''}</span></a></article>`;
 
 function render() {
-  const box = $('[data-projects]'), list = data.projects.filter(p => cat === 'todos' || p.cats.includes(cat));
+  const box = $('[data-projects]'), list = data.projects.filter(p => inCat(p, cat));
   box.className = 'projects ' + (view === 'grid' ? 'is-grid' : 'is-list');
   const sp = spans(list);
   box.innerHTML = list.map((p, i) => (view === 'grid' ? card(p, sp[i]) : row(p, i))).join('');
@@ -63,12 +71,15 @@ function render() {
 function update() {
   $$('[data-filters] button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
   $$('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
-  if (document.startViewTransition && !reduced) document.startViewTransition(render); else render();
+  if (document.startViewTransition && !reduced) return document.startViewTransition(render).updateCallbackDone;
+  render(); return Promise.resolve();
 }
 function initWork() {
+  if (saved?.cat) cat = saved.cat;
+  if (!data.projects.some(p => inCat(p, cat))) cat = 'todos';
   const used = data.categories.filter(c => data.projects.some(p => p.cats.includes(c.id)));
-  const n = id => data.projects.filter(p => id === 'todos' || p.cats.includes(id)).length;
-  $('[data-filters]').innerHTML = [{ id: 'todos', label: s.all }, ...used].map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === cat}">${esc(tr(c.label))}<sup>${n(c.id)}</sup></button>`).join('');
+  const n = id => data.projects.filter(p => inCat(p, id)).length;
+  $('[data-filters]').innerHTML = [{ id: 'destacados', label: s.featured }, { id: 'todos', label: s.all }, ...used].filter(c => n(c.id)).map(c => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === cat}">${esc(tr(c.label))}<sup>${n(c.id)}</sup></button>`).join('');
   $('[data-filters]').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.cat !== cat) { cat = b.dataset.cat; update(); } });
   $$('[data-view]').forEach(b => b.addEventListener('click', () => { if (view !== b.dataset.view) { view = b.dataset.view; try { sessionStorage.setItem('jj-view', view); } catch (e) {} update(); } }));
   try { view = sessionStorage.getItem('jj-view') || 'grid'; } catch (e) {}
@@ -124,10 +135,13 @@ function initReel() {
 
 /* ---------- Reels ---------- */
 function initReels() {
-  const list = data.projects.filter(p => p.cats.includes('reels') && p.orientation === 'vertical'), rail = $('[data-rail]');
+  const reels = data.projects.filter(p => p.cats.includes('reels') && p.orientation === 'vertical'), rest = reels.filter(p => !p.featured), rail = $('[data-rail]');
+  /* Los destacados ya están en la cuadrícula: aquí van los demás y un acceso a todos. */
+  const list = rest.length ? rest : reels, more = list.length < reels.length;
   if (!list.length) { $('[data-reels-sec]').hidden = true; return; }
-  rail.innerHTML = list.map(p => `<li style="--accent:${p.accent}" data-slug="${p.slug}"><div class="vreel"><button type="button" class="cover" aria-label="${esc(s.playReel(tr(p.title)))}"><span class="stack">${img(p.frames[0], { sizes: '(max-width:700px) 74vw, 27vw' })}</span><span class="go"><i class="tri" aria-hidden="true"></i></span></button></div><div class="cap"><a href="${url(p)}">${esc(tr(p.title))}</a><span class="tc">${mmss(p.duration)}</span></div></li>`).join('');
-  $$('li', rail).forEach(li => {
+  rail.innerHTML = list.map(p => `<li style="--accent:${p.accent};--tone:${p.tone || "#202024"}" data-slug="${p.slug}"><div class="vreel"><button type="button" class="cover" aria-label="${esc(s.playReel(tr(p.title)))}"><span class="stack">${img(p.frames[0], { sizes: '(max-width:700px) 74vw, 27vw' })}</span><span class="go"><i class="tri" aria-hidden="true"></i></span></button></div><div class="cap"><a href="${url(p)}">${esc(tr(p.title))}</a><span class="tc">${mmss(p.duration)}</span></div></li>`).join('') + (more ? `<li><button type="button" class="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V3M4 11l8-8 8 8"/></svg><span>${s.moreReels(reels.length)}</span></button></li>` : '');
+  $('.more', rail)?.addEventListener('click', () => { cat = 'reels'; update().then(() => { $('#trabajo').scrollIntoView(); $('[data-cat=reels]').focus({ preventScroll: true }); }); });
+  $$('li[data-slug]', rail).forEach(li => {
     const p = list.find(x => x.slug === li.dataset.slug), box = $('.vreel', li), b = $('.cover', li);
     scrubber(b, $('.stack', b), p.frames, true);
     b.addEventListener('click', () => {
@@ -141,7 +155,6 @@ function initReels() {
   const go = d => rail.scrollBy({ left: d * (rail.children[1]?.offsetLeft - rail.children[0].offsetLeft || rail.clientWidth), behavior: reduced ? 'auto' : 'smooth' });
   prev.onclick = () => go(-1); next.onclick = () => go(1);
   rail.addEventListener('scroll', state, { passive: true }); new ResizeObserver(state).observe(rail); state();
-  $('[data-soon]').innerHTML = (data.upcoming || []).map(u => `<li><span>${esc(tr(u.title))}</span><span>${esc(tr(u.status))}</span></li>`).join('');
 }
 
 /* ---------- Contacto ---------- */
@@ -171,9 +184,10 @@ function initContact() {
 }
 
 /* ---------- Navegación activa, servicios táctiles, cursor ---------- */
+const PARENT = { reels: 'trabajo', proceso: 'servicios' };
 function initNav() {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('[data-nav]').forEach(a => { const on = a.dataset.nav === e.target.id; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); }), { rootMargin: '-45% 0px -50%' });
-  ['inicio', 'showreel', 'trabajo', 'reels', 'servicios', 'sobre-mi', 'faq', 'contacto'].forEach(id => { const e = document.getElementById(id); if (e) io.observe(e); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('[data-nav]').forEach(a => { const on = a.dataset.nav === (PARENT[e.target.id] || e.target.id); a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); }), { rootMargin: '-45% 0px -50%' });
+  ['inicio', 'showreel', 'trabajo', 'reels', 'servicios', 'proceso', 'sobre-mi', 'faq', 'contacto'].forEach(id => { const e = document.getElementById(id); if (e) io.observe(e); });
   if (!finePointer) {
     const act = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-act', e.isIntersecting)), { rootMargin: '-40% 0px -40%' });
     $$('.serv-l li').forEach(li => act.observe(li));
@@ -241,5 +255,6 @@ function initMotion() {
   }
   initMotion();
   if (gs) { cardMotion(); document.fonts?.ready.then(refresh); }
-  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  if (saved) scrollTo({ top: saved.y, behavior: 'instant' });
+  else if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 })();

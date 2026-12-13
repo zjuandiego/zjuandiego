@@ -42,6 +42,6 @@ export default {
   q4: 'Do you work with teams and agencies, or only directly with brands?', r4: 'Both: I have worked as an independent freelancer and embedded in agency teams, alongside designers, editors and account teams.',
   contactT: "Let's make ideas move.",
   contactP: 'I work remotely with studios, agencies and brands. Tell me what you need to explain, teach or launch.',
-  copy: 'Copy email', fName: 'Name', fMail: 'Email', fMsg: 'Tell me about the project', fSend: 'Send message',
+  copy: 'Copy email', fName: 'Name', fMail: 'Email', fMsg: 'Tell me about the project', fType: 'Type of project', fPick: 'Choose an option', fOther: 'Other', fDate: 'Ideal delivery date (optional)', fSend: 'Send message',
   top: 'Back to top', close: 'Close'
 };
