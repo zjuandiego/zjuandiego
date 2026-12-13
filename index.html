@@ -1,1065 +1,268 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Juan Jaramillo — Diseñador gráfico y productor multimedia especializado en motion graphics: animación de interfaces, rigging con expresiones y piezas de marca en movimiento.">
-<meta property="og:title" content="Juan Jaramillo · Motion Design & Multimedia">
-<meta property="og:description" content="Portafolio de motion graphics: animación de interfaces, rigging con expresiones y piezas de marca.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Jaramillo — Motion Designer · JJ · MOTION</title>
+<meta name="description" content="Portafolio de Juan Jaramillo, motion designer y productor multimedia: motion graphics, animación educativa, videos explicativos y piezas para redes.">
+<meta name="theme-color" content="#101012">
+<link rel="canonical" href="https://zjuandiego.github.io/zjuandiego/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0A0B0E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230A0B0E'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23FF4433'/%3E%3C/svg%3E">
-<title>Juan Jaramillo · Motion Design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#0A0B0E;
-  --paper-alt:#121317;
-  --white:#17191D;
-  --ink:#ECEEE6;
-  --ink-soft:#9A9C94;
-  --red:#FF4433;
-  --blue:#5B7FFF;
-  --yellow:#F5C518;
-  --green:#2FE08A;
-  --magenta:#E06AEA;
-  --cyan:#3AD6E8;
-  --radius:4px;
-  --ease:cubic-bezier(.16,.84,.44,1);
-}
-*{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
-body{
-  background-color:var(--paper);
-  background-image:
-    linear-gradient(rgba(236,238,230,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(236,238,230,.045) 1px, transparent 1px),
-    linear-gradient(rgba(236,238,230,.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(236,238,230,.09) 1px, transparent 1px);
-  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
-  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
-  color:var(--ink); font-family:'JetBrains Mono',monospace;
-  line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; width:100%; max-width:100vw;
-}
-body.menu-locked{ overflow:hidden; }
-h1,h2,h3,.display{ font-family:'JetBrains Mono',monospace; font-weight:800; text-transform:uppercase; letter-spacing:-.02em; line-height:1.03; overflow-wrap:break-word; }
-.mono{ font-family:'JetBrains Mono',monospace; }
-a{ color:inherit; text-decoration:none; }
-::selection{ background:var(--red); color:var(--white); }
-img{ display:block; max-width:100%; }
-button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
-.wrap{ max-width:1240px; margin:0 auto; padding:0 32px; }
-@media (max-width:640px){ .wrap{ padding:0 20px; } }
-
-/* ---------- grano de película ---------- */
-.grain{
-  position:fixed; inset:0; z-index:998; pointer-events:none;
-  opacity:.05; mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  background-size:180px 180px;
-}
-@media (prefers-reduced-motion:no-preference){ .grain{ animation:grain-shift 9s steps(8) infinite; } }
-@keyframes grain-shift{
-  0%,100%{ transform:translate(0,0); } 12%{ transform:translate(-3%,2%); } 25%{ transform:translate(2%,-4%); }
-  37%{ transform:translate(-4%,-2%); } 50%{ transform:translate(3%,3%); } 62%{ transform:translate(-2%,4%); }
-  75%{ transform:translate(4%,-1%); } 87%{ transform:translate(-1%,-3%); }
-}
-
-/* ---------- cursor personalizado (solo dispositivos con mouse) ---------- */
-
-/* ---------- reveal on scroll ---------- */
-.reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
-.reveal.in-view{ opacity:1; transform:translateY(0); }
-@media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
-
-/* ---------- botones ---------- */
-.btn{ display:inline-flex; align-items:center; gap:10px; padding:15px 26px; border:2px solid var(--ink); border-radius:30px; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink); transition:transform .3s var(--ease), background .25s ease, color .25s ease, border-color .25s ease; will-change:transform; }
-.btn svg{ width:15px; height:15px; transition:transform .3s var(--ease); }
-.btn:hover svg{ transform:translate(3px,-3px); }
-.btn:not(.btn-primary):hover{ background:var(--ink); color:var(--paper); }
-.btn-primary{ background:var(--red); border-color:var(--red); color:var(--paper); }
-.btn-primary:hover{ background:var(--ink); border-color:var(--ink); }
-.hidden{ display:none !important; }
-
-/* ---------- header ---------- */
-#site-header{ position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(9,10,13,.78); backdrop-filter:blur(10px); border-bottom:1px solid rgba(236,238,230,.1); transition:border-color .3s ease; }
-.nav-inner{ max-width:1240px; margin:0 auto; padding:20px 32px; display:flex; align-items:center; justify-content:space-between; }
-@media (max-width:640px){ .nav-inner{ padding:18px 20px; } }
-.nav-brand{ font-family:'JetBrains Mono',monospace; font-weight:800; font-size:18px; letter-spacing:.02em; display:flex; align-items:center; gap:10px; }
-.nav-brand .sq{ width:10px; height:10px; background:var(--red); flex-shrink:0; border-radius:2px; }
-.nav-brand::after{ content:'_'; color:var(--red); }
-@media (prefers-reduced-motion:no-preference){ .nav-brand::after{ animation:blink 1.1s steps(1) infinite; } }
-@keyframes blink{ 50%{ opacity:0; } }
-.nav-links{ display:flex; align-items:center; gap:30px; }
-@media (max-width:900px){ .nav-links{ display:none; } }
-.nav-links a{ position:relative; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); padding:4px 0; transition:color .2s ease; }
-.nav-links a::after{ content:''; position:absolute; left:0; bottom:0; width:0; height:1.5px; background:var(--red); transition:width .3s var(--ease); }
-.nav-links a:hover, .nav-links a.active{ color:var(--ink); }
-.nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
-.nav-cta{ display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border:1.5px solid var(--ink); border-radius:24px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; transition:background .25s ease, color .25s ease; }
-.nav-cta:hover{ background:var(--ink); color:var(--paper); }
-@media (max-width:900px){ .nav-cta{ display:none; } }
-.nav-burger{ display:none; flex-direction:column; gap:5px; width:26px; padding:6px 0; }
-@media (max-width:900px){ .nav-burger{ display:flex; } }
-.nav-burger span{ display:block; width:100%; height:2px; background:var(--ink); transition:transform .3s var(--ease), opacity .3s ease; }
-.nav-burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
-.nav-burger.open span:nth-child(2){ opacity:0; }
-.nav-burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
-
-/* ---------- menú móvil ---------- */
-.mobile-menu{ position:fixed; inset:0; z-index:130; background:var(--paper); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s ease; display:flex; flex-direction:column; }
-.mobile-menu.open{ opacity:1; visibility:visible; pointer-events:auto; }
-.mobile-menu-head{ display:flex; align-items:center; justify-content:space-between; padding:20px; }
-.mobile-menu-list{ flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 28px; gap:2px; }
-.mobile-menu a.mlink{ display:flex; align-items:baseline; gap:16px; padding:14px 0; border-bottom:1px solid #2a2b26; opacity:0; transform:translateX(-16px); transition:opacity .4s ease, transform .4s var(--ease); color:var(--ink); }
-.mobile-menu.open a.mlink{ opacity:1; transform:translateX(0); }
-.mobile-menu.open a.mlink:nth-child(1){ transition-delay:.05s; } .mobile-menu.open a.mlink:nth-child(2){ transition-delay:.1s; }
-.mobile-menu.open a.mlink:nth-child(3){ transition-delay:.15s; } .mobile-menu.open a.mlink:nth-child(4){ transition-delay:.2s; }
-.mobile-menu.open a.mlink:nth-child(5){ transition-delay:.25s; } .mobile-menu.open a.mlink:nth-child(6){ transition-delay:.3s; }
-.mobile-menu a.mlink .num{ color:var(--red); font-size:13px; }
-.mobile-menu a.mlink .label{ font-size:34px; font-weight:800; text-transform:uppercase; }
-.mobile-menu-foot{ padding:20px 28px 34px; font-size:11px; color:#8a8c85; text-transform:uppercase; letter-spacing:.08em; border-top:1px solid #2a2b26; }
-
-/* ================= HERO ================= */
-#hero{ padding:158px 0 60px; position:relative; }
-.hero-eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:26px; opacity:0; transition:opacity .6s ease; }
-#hero.ready .hero-eyebrow{ opacity:1; }
-.hero-eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--green); flex-shrink:0; }
-@media (prefers-reduced-motion:no-preference){ .hero-eyebrow .dot{ animation:blink 1.6s ease-in-out infinite; } }
-#heroTitle{ font-size:clamp(46px,8vw,104px); max-width:1100px; }
-.word{ display:inline-block; overflow:hidden; vertical-align:top; padding-top:.26em; margin-top:-.26em; padding-bottom:.12em; margin-bottom:-.12em; }
-.word-inner{ display:inline-block; transform:translateY(112%); transition:transform .9s var(--ease); }
-#hero.ready .word-inner{ transform:translateY(0); }
-.hero-sub-row{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:40px; margin-top:34px; }
-#hero .lede{ font-size:17px; color:var(--ink-soft); max-width:440px; opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s var(--ease); transition-delay:.35s; }
-#hero.ready .lede{ opacity:1; transform:translateY(0); }
-.hero-actions{ display:flex; gap:14px; flex-wrap:wrap; opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s var(--ease); transition-delay:.5s; flex-shrink:0; }
-#hero.ready .hero-actions{ opacity:1; transform:translateY(0); }
-
-/* ---------- índice del hero ---------- */
-
-/* ---------- video destacado del hero ---------- */
-.hero-reel{ margin-top:70px; position:relative; opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s var(--ease); transition-delay:.25s; }
-#hero.ready .hero-reel{ opacity:1; transform:translateY(0); }
-.hero-reel-frame{ position:relative; border-radius:14px; overflow:hidden; aspect-ratio:21/9; background:#000; box-shadow:0 40px 90px -30px rgba(0,0,0,.7); }
-@media (max-width:720px){ .hero-reel-frame{ aspect-ratio:4/5; } }
-.hero-reel-frame::before{ content:''; position:absolute; inset:-2px; z-index:-1; border-radius:16px; background:linear-gradient(120deg, var(--red), transparent 40%, transparent 60%, var(--cyan)); opacity:.55; filter:blur(1px); }
-.hero-reel-frame iframe, .hero-reel-frame video{ position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; }
-.hero-reel-frame .noplay{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#6b6d66; font-size:11px; text-transform:uppercase; }
-.hero-reel-tag{ position:absolute; top:16px; left:16px; z-index:2; display:flex; align-items:center; gap:7px; background:rgba(0,0,0,.55); padding:7px 13px; border-radius:20px; font-size:10px; color:#fff; letter-spacing:.06em; text-transform:uppercase; }
-.hero-reel-tag .dot{ width:7px; height:7px; border-radius:50%; background:var(--red); flex-shrink:0; }
-@media (prefers-reduced-motion:no-preference){ .hero-reel-tag .dot{ animation:blink 1.4s ease-in-out infinite; } }
-.hero-reel-caption{ position:absolute; bottom:16px; left:16px; z-index:2; background:rgba(0,0,0,.55); color:#fff; font-size:11px; padding:7px 13px; border-radius:20px; max-width:70%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-
-/* ---------- ticker ---------- */
-.ticker-wrap{ overflow:hidden; border-top:1px solid rgba(236,238,230,.1); border-bottom:1px solid rgba(236,238,230,.1); background:var(--paper); padding:16px 0; position:relative; margin-top:80px; }
-.ticker-track{ display:flex; width:max-content; white-space:nowrap; }
-@media (prefers-reduced-motion:no-preference){ .ticker-track{ animation:ticker-scroll 26s linear infinite; } }
-@media (prefers-reduced-motion:reduce){ .ticker-wrap{ overflow-x:auto; } }
-@keyframes ticker-scroll{ to{ transform:translateX(-50%); } }
-.ticker-track .t-item{ display:inline-flex; align-items:center; gap:16px; font-size:13px; color:var(--ink-soft); letter-spacing:.05em; margin-right:16px; text-transform:uppercase; }
-.ticker-track .t-item .sep{ color:var(--red); }
-
-/* ================= SECCIÓN: cabeceras compartidas ================= */
-section{ position:relative; padding:120px 0; }
-@media (max-width:720px){ section{ padding:80px 0; } }
-.sec-head{ margin-bottom:64px; max-width:640px; }
-.sec-num{ display:block; font-size:12px; letter-spacing:.14em; color:var(--red); text-transform:uppercase; margin-bottom:16px; }
-.sec-head h2{ font-size:clamp(32px,5vw,52px); margin-bottom:18px; }
-.sec-lede{ color:var(--ink-soft); font-size:16px; max-width:520px; }
-
-/* ================= TRABAJO: índice interactivo ================= */
-#trabajo{ padding-top:110px; }
-.work-list{ border-top:1px solid rgba(236,238,230,.12); }
-.work-row{ display:flex; align-items:center; gap:24px; padding:30px 0; border-bottom:1px solid rgba(236,238,230,.12); position:relative; transition:padding-left .35s var(--ease); overflow:hidden; }
-.work-row::before{ content:''; position:absolute; inset:0; left:-100%; background:var(--ink); z-index:0; transition:left .45s var(--ease); }
-.work-row:hover::before{ left:0; }
-.work-row:hover{ padding-left:20px; color:var(--paper); }
-.work-row > *{ position:relative; z-index:1; }
-.work-row-num{ font-size:13px; color:var(--red); width:34px; flex-shrink:0; }
-.work-row-title{ font-size:clamp(20px,3vw,34px); font-weight:800; text-transform:uppercase; letter-spacing:-.01em; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.work-row-cat{ font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; flex-shrink:0; display:none; }
-@media (min-width:820px){ .work-row-cat{ display:block; width:190px; } }
-.work-row:hover .work-row-cat{ color:var(--paper); opacity:.7; }
-.work-row-tags{ font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; flex-shrink:0; display:none; }
-@media (min-width:1080px){ .work-row-tags{ display:block; width:210px; } }
-.work-row:hover .work-row-tags{ color:var(--paper); opacity:.7; }
-.work-row-arrow{ font-size:20px; flex-shrink:0; transform:rotate(0deg) scale(.8); opacity:.4; transition:transform .35s var(--ease), opacity .25s ease; }
-.work-row:hover .work-row-arrow{ transform:rotate(45deg) scale(1); opacity:1; }
-@media (max-width:640px){ .work-row{ gap:14px; padding:22px 0; } .work-row:hover{ padding-left:12px; } }
-
-/* preview flotante que sigue al cursor */
-.work-preview{ position:fixed; top:0; left:0; width:280px; aspect-ratio:16/10; z-index:150; pointer-events:none; opacity:0; transform-origin:top left; transition:opacity .3s ease, transform .05s linear; border-radius:10px; overflow:hidden; box-shadow:0 30px 70px -20px rgba(0,0,0,.8); border:1px solid rgba(236,238,230,.15); }
-.work-preview.is-visible{ opacity:1; }
-.work-preview.is-vertical{ width:190px; aspect-ratio:9/13; }
-.work-preview-media{ width:100%; height:100%; background:var(--white); }
-.work-preview-media img{ width:100%; height:100%; object-fit:cover; }
-.work-preview-empty{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; text-align:center; padding:14px; font-size:11px; text-transform:uppercase; color:var(--ink-soft); background:repeating-linear-gradient(135deg,#161719 0 14px,#1c1d20 14px 28px); }
-@media (max-width:900px){ .work-preview{ display:none; } }
-
-.work-upcoming{ margin-top:64px; }
-.work-upcoming-head{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:18px; }
-.work-upcoming-row{ display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px dashed rgba(236,238,230,.14); font-size:13px; color:var(--ink-soft); }
-.work-upcoming-row .dot{ width:6px; height:6px; border-radius:50%; background:var(--yellow); flex-shrink:0; }
-.wu-title{ flex:1; color:var(--ink); text-transform:uppercase; font-weight:700; font-size:13px; }
-.wu-cat{ font-size:11px; text-transform:uppercase; letter-spacing:.04em; display:none; }
-@media (min-width:640px){ .wu-cat{ display:block; } }
-.wu-eta{ font-size:11px; color:var(--yellow); text-transform:uppercase; flex-shrink:0; }
-
-/* ================= REELS: video en loop ================= */
-.reel-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,270px)); gap:28px; justify-content:center; }
-.reel-card{ border-radius:14px; overflow:hidden; transition:transform .4s var(--ease); }
-.reel-card:hover{ transform:translateY(-8px); }
-.reel-body{ position:relative; aspect-ratio:9/16; background:#000; overflow:hidden; border-radius:14px; border:1px solid rgba(236,238,230,.14); transition:border-color .3s ease; }
-.reel-card:hover .reel-body{ border-color:var(--red); }
-.reel-body iframe, .reel-body video{ position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; }
-.reel-placeholder{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:14px; font-size:11px; text-transform:uppercase; color:var(--ink-soft); background:repeating-linear-gradient(135deg,#161719 0 14px,#1c1d20 14px 28px); }
-.reel-loop-tag{ position:absolute; top:12px; left:12px; z-index:2; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,.55); padding:5px 10px; border-radius:16px; font-size:9px; color:#fff; letter-spacing:.05em; text-transform:uppercase; }
-.reel-loop-tag .dot{ width:6px; height:6px; border-radius:50%; background:var(--red); flex-shrink:0; }
-@media (prefers-reduced-motion:no-preference){ .reel-loop-tag .dot{ animation:blink 1.4s ease-in-out infinite; } }
-.reel-overlay{ position:absolute; inset:0; z-index:2; display:flex; align-items:flex-end; padding:16px; background:linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,0) 55%); opacity:0; transition:opacity .3s ease; }
-.reel-card:hover .reel-overlay, .reel-card:focus-within .reel-overlay{ opacity:1; }
-.reel-overlay-inner{ transform:translateY(8px); transition:transform .3s var(--ease); }
-.reel-card:hover .reel-overlay-inner{ transform:translateY(0); }
-.reel-overlay-title{ display:block; color:#fff; font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:-.01em; }
-.reel-overlay-cat{ display:block; color:rgba(255,255,255,.72); font-size:10px; text-transform:uppercase; letter-spacing:.04em; margin-top:4px; }
-
-/* ================= SERVICIOS: tarjetas spotlight ================= */
-#servicios{ background:var(--paper-alt); }
-.service-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:rgba(236,238,230,.12); border:1px solid rgba(236,238,230,.12); border-radius:14px; overflow:hidden; }
-@media (max-width:760px){ .service-grid{ grid-template-columns:1fr; } }
-.service-card{ position:relative; background:var(--paper-alt); padding:44px 36px; overflow:hidden; }
-.service-card::before{ content:''; position:absolute; inset:0; opacity:0; transition:opacity .35s ease; background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(255,68,51,.16), transparent 70%); }
-.service-card:hover::before{ opacity:1; }
-.service-icon{ width:40px; height:40px; margin-bottom:26px; color:var(--red); }
-.service-icon svg{ width:100%; height:100%; }
-.service-card h3{ font-size:20px; margin-bottom:12px; position:relative; }
-.service-card p{ color:var(--ink-soft); font-size:14px; max-width:340px; position:relative; }
-.service-num{ position:absolute; top:36px; right:36px; font-size:12px; color:var(--ink-soft); opacity:.5; }
-
-/* ================= PROCESO: línea de tiempo ================= */
-.chain{ position:relative; padding-left:52px; }
-.chain::before{ content:''; position:absolute; left:9px; top:8px; bottom:8px; width:1px; background:rgba(236,238,230,.15); }
-.chain-step{ position:relative; padding-bottom:56px; }
-.chain-step:last-child{ padding-bottom:0; }
-.chain-node{ position:absolute; left:-52px; top:0; width:20px; height:20px; border-radius:50%; background:var(--paper); border:2px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:9px; color:var(--ink-soft); }
-.chain-step.in-view .chain-node{ background:var(--red); border-color:var(--red); color:var(--paper); transition:background .4s ease, border-color .4s ease, color .4s ease; }
-.chain-title{ font-size:24px; margin-bottom:10px; }
-.chain-desc{ color:var(--ink-soft); font-size:15px; max-width:520px; }
-
-/* ================= SOBRE MÍ (unificada: texto + stats + herramientas) ================= */
-#sobre-mi{ background:var(--paper-alt); }
-.about-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:80px; }
-@media (max-width:900px){ .about-grid{ grid-template-columns:1fr; gap:56px; } }
-.about-text{ font-size:clamp(22px,3vw,30px); font-weight:700; letter-spacing:-.01em; line-height:1.4; margin-bottom:32px; }
-.about-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
-.about-chips span{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; padding:8px 14px; border:1px solid rgba(236,238,230,.2); border-radius:20px; color:var(--ink-soft); }
-.about-status{ display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-soft); }
-.about-status .dot{ width:8px; height:8px; border-radius:50%; background:var(--green); flex-shrink:0; }
-@media (prefers-reduced-motion:no-preference){ .about-status .dot{ animation:blink 1.6s ease-in-out infinite; } }
-
-.stats-strip{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px 20px; margin-bottom:52px; }
-.stat-cell{ border-top:1px solid rgba(236,238,230,.15); padding-top:14px; }
-.stat-value{ font-size:clamp(30px,4vw,44px); font-weight:800; color:var(--red); line-height:1; margin-bottom:6px; }
-.stat-label{ font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em; }
-
-.tool-row{ margin-bottom:20px; }
-.tool-top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
-.tool-name{ font-size:14px; font-weight:700; text-transform:uppercase; }
-.tool-detail{ font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em; }
-.tool-track{ height:6px; border-radius:4px; background:rgba(236,238,230,.1); overflow:hidden; }
-.tool-fill{ height:100%; width:0; border-radius:4px; background:var(--tool-color,var(--red)); transition:width 1.1s var(--ease); }
-.tool-row.in-view .tool-fill{ width:var(--tool-pct,50%); }
-
-/* ================= PRÓXIMOS (compacto, dentro de trabajo se cubre; aquí FAQ) ================= */
-
-/* ================= FAQ ================= */
-.faq-list{ border-top:1px solid rgba(236,238,230,.12); }
-.faq-item{ border-bottom:1px solid rgba(236,238,230,.12); }
-.faq-q{ width:100%; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:26px 0; text-align:left; font-size:17px; font-weight:700; }
-.faq-q:hover{ color:var(--red); }
-.faq-q .plus{ position:relative; width:18px; height:18px; flex-shrink:0; }
-.faq-q .plus::before,.faq-q .plus::after{ content:''; position:absolute; background:var(--ink); transition:transform .3s var(--ease), background .2s ease; }
-.faq-q .plus::before{ top:50%; left:0; right:0; height:2px; transform:translateY(-50%); }
-.faq-q .plus::after{ left:50%; top:0; bottom:0; width:2px; transform:translateX(-50%); }
-.faq-item.open .plus::before,.faq-item.open .plus::after{ background:var(--red); }
-.faq-item.open .plus::after{ transform:translateX(-50%) rotate(90deg); opacity:0; }
-.faq-a{ max-height:0; overflow:hidden; transition:max-height .4s var(--ease); }
-.faq-a p{ padding-bottom:26px; color:var(--ink-soft); font-size:15px; max-width:640px; }
-
-/* ================= CONTACTO ================= */
-#contacto{ background:var(--paper); }
-.contact-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:80px; align-items:start; }
-@media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; gap:56px; } }
-.contact-big{ font-size:clamp(38px,6vw,64px); margin-bottom:26px; }
-.contact-big a{ display:inline-block; border-bottom:3px solid var(--red); transition:transform .35s var(--ease), color .2s ease; }
-.contact-big a:hover{ color:var(--red); transform:translate(6px,-3px); }
-.contact-status-text{ color:var(--ink-soft); font-size:14px; max-width:420px; margin-bottom:34px; }
-.contact-links a{ display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-top:1px solid rgba(236,238,230,.12); font-size:13px; text-transform:uppercase; letter-spacing:.04em; transition:padding-left .3s var(--ease), color .2s ease; }
-.contact-links a:last-child{ border-bottom:1px solid rgba(236,238,230,.12); }
-.contact-links a:hover{ color:var(--red); padding-left:8px; }
-.contact-links a svg{ width:15px; height:15px; transition:transform .3s var(--ease); }
-.contact-links a:hover svg{ transform:translate(3px,-3px); }
-
-.field{ position:relative; margin-bottom:26px; }
-.field input, .field textarea{ width:100%; background:transparent; border:0; border-bottom:1.5px solid rgba(236,238,230,.25); border-radius:0; padding:14px 0 10px; color:var(--ink); font-family:'JetBrains Mono',monospace; font-size:15px; transition:border-color .25s ease; resize:vertical; }
-.field input:focus, .field textarea:focus{ outline:none; border-color:var(--red); }
-.field label{ position:absolute; left:0; top:14px; font-size:15px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em; pointer-events:none; transition:transform .2s var(--ease), font-size .2s var(--ease), color .2s ease; }
-.field input:focus + label, .field input:not(:placeholder-shown) + label,
-.field textarea:focus + label, .field textarea:not(:placeholder-shown) + label{ transform:translateY(-20px); font-size:10px; letter-spacing:.08em; color:var(--red); }
-#cfStatus{ font-size:12px; color:var(--ink-soft); margin-top:14px; min-height:16px; }
-
-/* ================= FOOTER ================= */
-footer{ background:var(--paper-alt); padding-top:0; }
-.foot-marquee{ overflow:hidden; border-bottom:1px solid rgba(236,238,230,.12); padding:22px 0; }
-.foot-marquee .t-item{ font-size:clamp(28px,5vw,52px); font-weight:800; text-transform:uppercase; color:var(--ink); margin-right:34px; }
-.foot-marquee .t-item .sep{ color:var(--red); }
-.foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding:22px 0; font-size:12px; color:var(--ink-soft); flex-wrap:wrap; gap:10px; }
-
-/* ================= MODAL ================= */
-.modal-overlay{ position:fixed; inset:0; z-index:200; background:rgba(5,6,8,.92); display:flex; align-items:center; justify-content:center; padding:24px; padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left)); opacity:0; visibility:hidden; transition:opacity .3s ease; }
-.modal-overlay.open{ opacity:1; visibility:visible; }
-.modal-box{ width:100%; max-width:960px; background:var(--paper); border-radius:10px; overflow:hidden; transform:scale(.94); transition:transform .3s var(--ease); border:1px solid rgba(236,238,230,.15); }
-.modal-overlay.open .modal-box{ transform:scale(1); }
-.modal-close{ position:absolute; top:20px; right:20px; z-index:2; width:38px; height:38px; border-radius:50%; background:var(--red); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; }
-.modal-media{ position:relative; aspect-ratio:16/9; background:#000; }
-.modal-media iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
-
-#errorBanner{ position:fixed; top:64px; left:0; right:0; z-index:99; background:var(--red); color:#fff; text-align:center; padding:10px; font-size:12px; }
-</style>
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="JJ · MOTION">
+<meta property="og:title" content="Juan Jaramillo — Motion Designer">
+<meta property="og:description" content="Transformo ideas complejas en experiencias visuales que enseñan, comunican y conectan.">
+<meta property="og:url" content="https://zjuandiego.github.io/zjuandiego/">
+<meta property="og:image" content="https://zjuandiego.github.io/zjuandiego/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SpaceGrotesk-300_700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-400_600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/main.css">
+<script src="js/boot.js"></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/home.js" type="module"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Juan Jaramillo","jobTitle":"Motion Designer","url":"https://zjuandiego.github.io/zjuandiego/","knowsAbout":["Motion graphics","After Effects","Animación educativa","Videos explicativos","Blender"],"sameAs":["https://www.youtube.com/@naumotion","https://vimeo.com/user185148199"]}
+</script>
 </head>
 <body>
+<a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
-<div class="grain" aria-hidden="true"></div>
-
-<div id="errorBanner" class="hidden">No se pudieron cargar los datos (data.json). Verifica que el archivo esté junto a index.html.</div>
-
-<header id="site-header">
-  <div class="nav-inner">
-    <a href="#hero" class="nav-brand"><span class="sq"></span>JJ · MOTION</a>
-    <nav class="nav-links">
-      <a href="#trabajo" data-target="trabajo">Trabajo</a>
-      <a href="#reels" data-target="reels">Reels</a>
-      <a href="#servicios" data-target="servicios">Servicios</a>
-      <a href="#proceso" data-target="proceso">Proceso</a>
-      <a href="#sobre-mi" data-target="sobre-mi">Sobre mí</a>
-      <a href="#faq" data-target="faq">FAQ</a>
+<header class="head" data-head>
+  <div class="wrap head-in">
+    <a class="brand" href="#inicio" aria-label="JJ · MOTION — inicio" data-i18n-aria="brandAria"><span>JJ</span><i class="kf" aria-hidden="true"></i><span>MOTION</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger><span class="burger-tx" data-i18n="menu">Menú</span><span class="burger-ic" aria-hidden="true"></span></button>
+    <nav class="menu" id="menu" aria-label="Principal" data-i18n-aria="navAria">
+      <a href="#trabajo" data-nav="trabajo" data-i18n="navWork">Trabajo</a>
+      <a href="#servicios" data-nav="servicios" data-i18n="navServices">Servicios</a>
+      <a href="#sobre-mi" data-nav="sobre-mi" data-i18n="navAbout">Sobre mí</a>
+      <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="langAria"><a href="?lang=es" hreflang="es" lang="es" data-lang-link="es" aria-label="Español">ES</a><span aria-hidden="true">/</span><a href="?lang=en" hreflang="en" lang="en" data-lang-link="en" aria-label="English">EN</a></div>
+      <a class="btn btn-sm" href="#contacto" data-i18n="navCta">Hablemos</a>
     </nav>
-    <a href="#contacto" class="nav-cta">Contacto</a>
-    <button class="nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
+  <div class="playline" aria-hidden="true"><i data-playline></i></div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu">
-  <div class="mobile-menu-head">
-    <span class="nav-brand"><span class="sq"></span>JJ · MOTION</span>
-    <button class="nav-burger open" id="navBurgerClose" aria-label="Cerrar menú"><span></span><span></span><span></span></button>
+<main id="contenido">
+
+<!-- ============ HERO ============ -->
+<section class="hero wrap" id="inicio" data-section>
+  <p class="hero-id"><strong>Juan Jaramillo</strong> <span data-i18n="heroRole">Motion designer, animador y productor multimedia</span></p>
+
+  <h1 class="hero-t">
+    <span class="ln"><span class="ln-in"><span data-i18n="h1a">Diseño</span> <span class="only-s" data-i18n="h1b">en</span></span></span>
+    <span class="ln"><span class="ln-in"><span class="only-l" data-i18n="h1b">en</span> <span data-i18n="h1c">movimiento</span>.</span></span>
+  </h1>
+
+  <div class="curve" data-curve>
+    <svg viewBox="0 0 320 180" role="group" aria-label="Editor de curva de animación" data-i18n-aria="curveAria">
+      <g class="curve-grid" aria-hidden="true"><path d="M20 30H300M20 90H300M20 150H300M20 30V150M113 30V150M207 30V150M300 30V150"/></g>
+      <g aria-hidden="true">
+        <line class="curve-arm" data-arm="1"/><line class="curve-arm" data-arm="2"/>
+        <path class="curve-path" data-path/>
+        <rect class="curve-kf" x="14" y="144" width="12" height="12" transform="rotate(45 20 150)"/>
+        <rect class="curve-kf" x="294" y="24" width="12" height="12" transform="rotate(45 300 30)"/>
+        <circle class="curve-dot" r="5" data-dot/>
+      </g>
+      <g class="curve-h" data-h="1" tabindex="0" role="slider" aria-label="Tirador de salida" data-i18n-aria="curveH1" aria-valuemin="0" aria-valuemax="100"><circle class="curve-hit" r="24"/><circle class="curve-knob" r="7"/></g>
+      <g class="curve-h" data-h="2" tabindex="0" role="slider" aria-label="Tirador de llegada" data-i18n-aria="curveH2" aria-valuemin="0" aria-valuemax="100"><circle class="curve-hit" r="24"/><circle class="curve-knob" r="7"/></g>
+    </svg>
+    <p class="curve-cap"><span data-i18n="curveHint">Arrastra los tiradores: esta curva mueve toda la página.</span> <output data-bezier>0.76, 0, 0.18, 1</output></p>
   </div>
-  <div class="mobile-menu-list">
-    <a class="mlink" data-target="hero"><span class="num mono">00</span><span class="label">Inicio</span></a>
-    <a class="mlink" data-target="trabajo"><span class="num mono">01</span><span class="label">Trabajo</span></a>
-    <a class="mlink" data-target="reels"><span class="num mono">02</span><span class="label">Reels</span></a>
-    <a class="mlink" data-target="servicios"><span class="num mono">03</span><span class="label">Servicios</span></a>
-    <a class="mlink" data-target="proceso"><span class="num mono">04</span><span class="label">Proceso</span></a>
-    <a class="mlink" data-target="sobre-mi"><span class="num mono">05</span><span class="label">Sobre mí</span></a>
-    <a class="mlink" data-target="faq"><span class="num mono">06</span><span class="label">FAQ</span></a>
-    <a class="mlink" data-target="contacto"><span class="num mono">07</span><span class="label">Contacto</span></a>
-  </div>
-  <div class="mobile-menu-foot">Juan Jaramillo — Motion &amp; Multimedia</div>
-</div>
 
-<!-- ================= HERO ================= -->
-<section id="hero">
-  <div class="wrap">
-    <div class="hero-eyebrow"><span class="dot"></span>AL AIRE · DISPONIBLE PARA PROYECTOS</div>
-    <h1 id="heroTitle"></h1>
-    <div class="hero-sub-row">
-      <p class="lede" id="heroSubtitle"></p>
-      <div class="hero-actions">
-        <a href="#trabajo" class="btn btn-primary" data-magnetic>Ver trabajo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-        <a href="#contacto" class="btn" data-magnetic>Escribir</a>
-        <a href="" id="heroCvBtn" class="btn hidden" target="_blank" rel="noopener">Descargar CV</a>
-      </div>
-    </div>
-
-
-    <div class="hero-reel">
-      <div class="hero-reel-frame">
-        <div class="hero-reel-tag"><span class="dot"></span>Reel</div>
-        <div id="heroScreen"><div class="noplay mono">Cargando señal…</div></div>
-        <div class="hero-reel-caption mono" id="heroReelCaption"></div>
-      </div>
+  <div class="track" data-track>
+    <div class="track-stage" data-stage aria-hidden="true"></div>
+    <div class="track-foot">
+      <button class="track-btn" type="button" data-trackbtn aria-pressed="false"><i aria-hidden="true"></i><span>Pausar</span></button>
+      <span class="track-ruler" aria-hidden="true"></span>
+      <span class="tc" data-tc aria-hidden="true">00:00:00</span>
     </div>
   </div>
 
-  <div class="ticker-wrap">
-    <div class="ticker-track" id="tickerTrack"></div>
+  <div class="hero-b">
+    <p class="hero-lead" data-i18n="heroLead">Transformo ideas complejas en experiencias visuales que enseñan, comunican y conectan.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#trabajo" data-i18n="ctaWork">Explorar proyectos</a>
+      <button class="btn btn-line" type="button" data-open-reel><i class="tri" aria-hidden="true"></i><span data-i18n="ctaReel">Reproducir showreel</span></button>
+    </div>
+    <p class="avail" data-avail hidden><i aria-hidden="true"></i><span></span></p>
+    <a class="scroll" href="#showreel" aria-label="Bajar al showreel" data-i18n-aria="scrollAria"><svg viewBox="0 0 16 40" aria-hidden="true"><path d="M8 0V38M2 32l6 6 6-6"/></svg></a>
   </div>
 </section>
 
-<!-- ================= TRABAJO ================= -->
-<section id="trabajo">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num mono">01 — Trabajo</span>
-      <h2>Proyectos seleccionados</h2>
-      <p class="sec-lede">Pasa el cursor sobre cada fila para ver una vista previa. Toca cualquier proyecto para reproducirlo.</p>
-    </div>
-    <div class="work-list" id="workList"></div>
-    <div class="work-upcoming" id="workUpcoming"></div>
-  </div>
-  <div class="work-preview" id="workPreview" aria-hidden="true">
-    <div class="work-preview-media" id="workPreviewMedia"></div>
-  </div>
+<!-- ============ SHOWREEL ============ -->
+<section class="reel" id="showreel" aria-labelledby="reel-t">
+  <h2 class="sr" id="reel-t">Showreel</h2>
+  <button class="reel-btn" type="button" data-open-reel data-cursor="play" aria-describedby="reel-t">
+    <span class="reel-media" data-reelmedia><img src="img/spot-folder-house-2.webp" srcset="img/spot-folder-house-2-sm.webp 720w, img/spot-folder-house-2.webp 1280w" sizes="100vw" width="1280" height="720" alt="Fotograma del spot para Folder House: un hombre quieto en un cruce de Nueva York mientras la multitud pasa en movimiento." data-i18n-alt="reelAlt"></span>
+    <span class="safe" aria-hidden="true"></span>
+    <span class="reel-play"><i class="tri" aria-hidden="true"></i><span data-i18n="play">Reproducir</span></span>
+    <span class="reel-meta"><span class="reel-name" data-reel-name>Spot — Folder House</span><span class="tc" data-reel-dur>01:03</span></span>
+  </button>
 </section>
 
-<!-- ================= REELS: video en loop ================= -->
-<section id="reels" style="background:var(--paper-alt);">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num mono">02 — Reels</span>
-      <h2>Reels en loop</h2>
-      <p class="sec-lede">Piezas verticales reproduciéndose automáticamente, tal como se ven en redes sociales.</p>
-    </div>
-    <div class="reel-grid" id="reelGrid"></div>
-  </div>
-</section>
-
-<!-- ================= SERVICIOS ================= -->
-<section id="servicios">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num mono">03 — Servicios</span>
-      <h2>En qué te puedo ayudar</h2>
-    </div>
-    <div class="service-grid" id="serviceGrid"></div>
-  </div>
-</section>
-
-<!-- ================= PROCESO ================= -->
-<section id="proceso">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num mono">04 — Proceso</span>
-      <h2>Cómo trabajo</h2>
-    </div>
-    <div class="chain" id="chainList"></div>
-  </div>
-</section>
-
-<!-- ================= SOBRE MÍ ================= -->
-<section id="sobre-mi">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num mono">05 — Sobre mí</span>
-      <h2>Perfil</h2>
-    </div>
-    <div class="about-grid">
-      <div>
-        <p class="about-text" id="aboutText"></p>
-        <div class="about-chips" id="skillsList"></div>
-        <div class="about-status"><span class="dot"></span><span id="statusLine"></span></div>
-      </div>
-      <div>
-        <div class="stats-strip" id="statsStrip"></div>
-        <div id="toolsList"></div>
+<!-- ============ TRABAJO ============ -->
+<section class="work wrap" id="trabajo" data-section aria-labelledby="work-t">
+  <div class="sec-h">
+    <h2 id="work-t" data-split data-i18n="workT">Proyectos seleccionados</h2>
+    <div class="work-bar">
+      <div class="filters" role="group" aria-label="Filtrar por categoría" data-i18n-aria="filtersAria" data-filters></div>
+      <div class="views" role="group" aria-label="Tipo de vista" data-i18n-aria="viewsAria">
+        <button type="button" data-view="grid" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v14H1zM9 1h6v8H9zM9 11h6v4H9z"/></svg><span data-i18n="viewGrid">Cuadrícula</span></button>
+        <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14"/></svg><span data-i18n="viewList">Listado</span></button>
       </div>
     </div>
   </div>
+  <p class="sr" role="status" data-count></p>
+  <div class="projects is-grid" data-projects>
+    <noscript><p>Activa JavaScript para ver los proyectos aquí, o míralos en <a href="https://www.youtube.com/@naumotion">YouTube</a> y <a href="https://vimeo.com/user185148199">Vimeo</a>.</p></noscript>
+  </div>
+  <div class="float" data-float aria-hidden="true"></div>
 </section>
 
-<!-- ================= FAQ ================= -->
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num mono">06 — FAQ</span>
-      <h2>Preguntas frecuentes</h2>
+<section class="reels" id="reels" aria-labelledby="reels-t" data-reels-sec>
+  <div class="wrap reels-h">
+    <h2 id="reels-t" data-split data-i18n="reelsT">Reels</h2>
+    <p data-i18n="reelsP">Piezas verticales pensadas para leerse en segundos, en la palma de la mano.</p>
+    <div class="reels-nav" data-reels-nav>
+      <button type="button" class="arrow" data-prev aria-label="Reel anterior" data-i18n-aria="prevReel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H3M11 4l-8 8 8 8"/></svg></button>
+      <button type="button" class="arrow" data-next aria-label="Reel siguiente" data-i18n-aria="nextReel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button>
     </div>
-    <div class="faq-list" id="faqList"></div>
+  </div>
+  <ul class="rail" data-rail tabindex="0" aria-labelledby="reels-t"></ul>
+  <div class="wrap"><ul class="soon" data-soon></ul></div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="serv wrap" id="servicios" data-section aria-labelledby="serv-t">
+  <h2 id="serv-t" data-split data-i18n="servT">Lo que tu idea necesita para entenderse</h2>
+  <ol class="serv-l">
+    <li>
+      <svg class="ic ic-mg" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="22" width="20" height="20"/><rect x="4" y="22" width="20" height="20"/><rect x="4" y="22" width="20" height="20"/><rect class="on" x="4" y="22" width="20" height="20"/></svg>
+      <h3>Motion Graphics</h3>
+      <p data-i18n="s1">Tu marca gana ritmo y se reconoce al instante: spots, logos animados, cortinillas y piezas para redes.</p>
+    </li>
+    <li>
+      <svg class="ic ic-el" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 54H22V38H38V22H54"/><circle class="on" cx="6" cy="54" r="5"/></svg>
+      <h3 data-i18n="s2t">Animación para e-learning</h3>
+      <p data-i18n="s2">Tus contenidos se siguen sin esfuerzo: cada concepto aparece cuando hace falta y en el orden en que se aprende.</p>
+    </li>
+    <li>
+      <svg class="ic ic-ex" viewBox="0 0 64 64" aria-hidden="true"><path class="tangle" d="M4 32C10 8 22 58 26 30S14 12 20 40 40 50 38 28 46 32 60 32"/><path class="on straight" d="M4 32H60"/></svg>
+      <h3 data-i18n="s3t">Videos explicativos</h3>
+      <p data-i18n="s3">Tu público entiende un producto, un proceso o un servicio en un solo visionado.</p>
+    </li>
+    <li>
+      <svg class="ic ic-3d" viewBox="0 0 64 64" aria-hidden="true"><g class="back"><rect x="12" y="20" width="30" height="30"/><path d="M12 20 22 10M42 20 52 10M42 50 52 40M12 50 22 40"/></g><rect class="on" x="12" y="20" width="30" height="30"/></svg>
+      <h3 data-i18n="s4t">Animación 2D y 3D</h3>
+      <p data-i18n="s4">Ilustración vectorial con profundidad, u objetos y escenas en Blender con volumen y textura real.</p>
+    </li>
+    <li>
+      <svg class="ic ic-av" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26V38M16 18V46M24 28V36M32 8V56M40 22V42M48 28V36M56 16V48"/></svg>
+      <h3 data-i18n="s5t">Comunicación audiovisual</h3>
+      <p data-i18n="s5">Imagen, texto y sonido editados para decir una sola cosa con claridad, de la primera toma al cierre.</p>
+    </li>
+    <li>
+      <svg class="ic ic-mm" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="18" width="50" height="28"/><rect x="20" y="6" width="28" height="52"/><rect class="on" x="14" y="16" width="32" height="32"/></svg>
+      <h3 data-i18n="s6t">Producción multimedia</h3>
+      <p data-i18n="s6">Recibes cada pieza lista para publicar, en los formatos y proporciones que pide cada plataforma.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="proc" id="proceso" aria-labelledby="proc-t">
+  <div class="wrap">
+    <div class="proc-h">
+      <h2 id="proc-t" data-split data-i18n="procT">De la idea al último fotograma</h2>
+      <p data-i18n="procP">Seis capas que se solapan, como en cualquier buena línea de tiempo. Revisas el storyboard y la animación antes de la entrega.</p>
+    </div>
+    <div class="tl" data-tl><ol>
+      <li style="--a:0;--w:24"><div><h3 data-i18n="p1t">Investigación y conceptualización</h3><p data-i18n="p1">Qué tiene que entender la persona que mira, y qué hay que contarle para lograrlo.</p></div><span class="lane" aria-hidden="true"><i><b></b><b></b></i></span></li>
+      <li style="--a:16;--w:22"><div><h3 data-i18n="p2t">Guion y storytelling</h3><p data-i18n="p2">Guion técnico: planos, ritmo y mensaje antes de abrir After Effects.</p></div><span class="lane" aria-hidden="true"><i><b></b><b></b></i></span></li>
+      <li style="--a:31;--w:20"><div><h3>Storyboard</h3><p data-i18n="p3">La narrativa visual dibujada plano a plano. Incluye dos rondas de ajustes.</p></div><span class="lane" aria-hidden="true"><i><b></b><b></b></i></span></li>
+      <li style="--a:44;--w:22"><div><h3 data-i18n="p4t">Dirección de arte y styleframes</h3><p data-i18n="p4">Color, tipografía y composición resueltos en fotogramas clave.</p></div><span class="lane" aria-hidden="true"><i><b></b><b></b></i></span></li>
+      <li style="--a:57;--w:33"><div><h3 data-i18n="p5t">Animación y producción</h3><p data-i18n="p5">Rigs con controladores, expresiones y principios de animación clásica, sin destruir el original.</p></div><span class="lane" aria-hidden="true"><i><b></b><b></b></i></span></li>
+      <li style="--a:82;--w:18"><div><h3 data-i18n="p6t">Revisión y entrega final</h3><p data-i18n="p6">Dos rondas sobre la animación y exportación para cada plataforma.</p></div><span class="lane" aria-hidden="true"><i><b></b><b></b></i></span></li>
+    </ol><span class="head-line" aria-hidden="true" data-playhead></span></div>
   </div>
 </section>
 
-<!-- ================= CONTACTO ================= -->
-<section id="contacto">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="sec-num mono">07 — Contacto</span>
+<!-- ============ SOBRE MÍ ============ -->
+<section class="about wrap" id="sobre-mi" data-section aria-labelledby="about-t">
+  <h2 id="about-t" class="about-t" data-split data-i18n="aboutT">El movimiento dirige la mirada. Yo decido hacia dónde.</h2>
+  <div class="about-g">
+    <div class="about-photo" data-photo hidden></div>
+    <div class="about-x">
+      <p data-i18n="a1">Soy Juan Jaramillo, diseñador gráfico y productor multimedia. Llevo más de tres años trabajando como freelance en motion graphics, con foco en After Effects, rigging y expresiones.</p>
+      <p data-i18n="a2">También he trabajado en proyectos de agencia simulada, liderando la parte de diseño multimedia: logos animados, cortinillas y piezas para TV.</p>
+      <p data-i18n="a3">Antes de animar, busco el mensaje: qué debe entenderse primero y qué puede esperar. Si un movimiento no ayuda a comprender, sobra.</p>
+      <a class="lnk" data-cv hidden data-i18n="cv">Descargar CV</a>
     </div>
-    <div class="contact-grid">
-      <div>
-        <h2 class="contact-big"><a href="#" id="heroEmailLink" data-magnetic>Hablemos ↗</a></h2>
-        <p class="contact-status-text" id="ctaText"></p>
-        <div id="contactLinks"></div>
+    <dl class="facts">
+      <div><dt data-i18n="f1">años como freelance</dt><dd>3+</dd></div>
+      <div><dt data-i18n="f2">piezas de motion entregadas</dt><dd>40+</dd></div>
+      <div><dt data-i18n="f3">rigs y sistemas de expresiones</dt><dd>12</dd></div>
+    </dl>
+    <div class="tools">
+      <h3 data-i18n="toolsT">Herramientas</h3>
+      <dl>
+        <div><dt>After Effects</dt><dd data-i18n="t1">Expresiones, rigging y motion UI</dd></div>
+        <div><dt>Illustrator</dt><dd data-i18n="t2">Diseño de assets vectoriales</dd></div>
+        <div><dt>Premiere Pro</dt><dd data-i18n="t3">Edición, ritmo y color</dd></div>
+        <div><dt>Blender</dt><dd data-i18n="t4">Modelado 3D y render</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq wrap" id="faq" aria-labelledby="faq-t">
+  <h2 id="faq-t" data-split data-i18n="faqT">Antes de escribirme</h2>
+  <div class="faq-l">
+    <details name="faq"><summary data-i18n="q1">¿Cuánto tiempo toma un proyecto de motion graphics?</summary><p data-i18n="r1">Depende de la complejidad, pero una pieza de 15 a 30 segundos con rigging y expresiones suele tomar entre 5 y 10 días hábiles, desde el guion técnico hasta la entrega final.</p></details>
+    <details name="faq"><summary data-i18n="q2">¿Cuántas rondas de revisión incluyen tus proyectos?</summary><p data-i18n="r2">Cada proyecto incluye dos rondas de ajustes sobre el storyboard y dos sobre la animación final, para asegurar que el resultado se ajuste a lo que necesitas.</p></details>
+    <details name="faq"><summary data-i18n="q3">¿En qué formatos entregas los archivos finales?</summary><p data-i18n="r3">Entrego en el formato y relación de aspecto que tu plataforma necesite (MP4, MOV, GIF, WebM), además del proyecto fuente si lo requieres.</p></details>
+    <details name="faq"><summary data-i18n="q4">¿Trabajas con equipos y agencias, o solo directo con marcas?</summary><p data-i18n="r4">Ambos: he trabajado como freelance independiente y también integrado a equipos de agencia, colaborando con diseñadores, editores y equipos de cuentas.</p></details>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact" id="contacto" data-section aria-labelledby="contact-t">
+  <div class="wrap">
+    <h2 id="contact-t" class="contact-t" data-split data-i18n="contactT">Hagamos que las ideas se muevan.</h2>
+    <div class="contact-g">
+      <div class="contact-i">
+        <p data-i18n="contactP">Trabajo en remoto con estudios, agencias y marcas. Cuéntame qué necesitas explicar, enseñar o lanzar.</p>
+        <p class="avail" data-avail hidden><i aria-hidden="true"></i><span></span></p>
+        <div class="mail" data-mail hidden><a data-mail-a></a><button type="button" class="btn btn-sm btn-line" data-copy data-i18n="copy">Copiar correo</button></div>
+        <ul class="soc" data-soc></ul>
       </div>
-      <form id="contactForm">
-        <div class="field"><input id="cfName" name="name" type="text" placeholder=" " required><label for="cfName">Nombre</label></div>
-        <div class="field"><input id="cfEmail" name="email" type="email" placeholder=" " required><label for="cfEmail">Email</label></div>
-        <div class="field"><textarea id="cfMsg" name="message" rows="3" placeholder=" " required></textarea><label for="cfMsg">Cuéntame del proyecto</label></div>
-        <button class="btn btn-primary" type="submit" id="cfSubmit" style="width:100%; justify-content:center;">Enviar mensaje</button>
-        <div id="cfStatus"></div>
+      <form class="form" data-form method="post" action="https://formspree.io/f/xnpawopr">
+        <label><span data-i18n="fName">Nombre</span><input name="name" type="text" autocomplete="name" required></label>
+        <label><span data-i18n="fMail">Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i18n="fMsg">Cuéntame del proyecto</span><textarea name="message" rows="4" required></textarea></label>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit" data-i18n="fSend">Enviar mensaje</button>
+        <p class="form-s" role="status" data-form-s></p>
       </form>
     </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="foot-marquee">
-    <div class="ticker-track" id="footTickerTrack"></div>
-  </div>
-  <div class="wrap foot-bottom">
-    <span id="footName">© <span id="footYear"></span> Juan Jaramillo</span>
-    <span class="mono" id="footTimecode">00:00:00:00</span>
-  </div>
+<footer class="foot wrap">
+  <p>© 2026 Juan Jaramillo</p>
+  <a href="#inicio" data-i18n="top">Volver al inicio</a>
 </footer>
 
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal-box">
-    <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
-    <div class="modal-media" id="modalMedia"></div>
-  </div>
-</div>
-
-<script src="https://www.youtube.com/iframe_api"></script>
-<script>
-let state = null;
-
-function escapeHtml(str){
-  if(str===undefined || str===null) return '';
-  return String(str).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function escapeAttr(str){ return escapeHtml(str); }
-
-/* ---------- video helpers ---------- */
-function parseVideo(url){
-  if(!url) return null;
-  if(url.includes('youtube.com') || url.includes('youtu.be')){
-    const m = url.match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{6,})/);
-    if(m) return { provider:'youtube', id:m[1] };
-  }
-  if(url.includes('vimeo.com')){
-    const m = url.match(/vimeo\.com\/(\d+)/);
-    if(m) return { provider:'vimeo', id:m[1] };
-  }
-  return { provider:'raw', id:url };
-}
-
-function bgEmbedSrc(url){
-  const v = parseVideo(url);
-  if(!v) return null;
-  if(v.provider==='vimeo') return `https://player.vimeo.com/video/${v.id}?background=1&autoplay=1&muted=1&loop=1&autopause=0`;
-  if(v.provider==='youtube') return `https://www.youtube.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&vq=hd1080`;
-  return v.id;
-}
-
-let ytApiReady = false;
-const ytPendingInit = [];
-window.onYouTubeIframeAPIReady = function(){
-  ytApiReady = true;
-  ytPendingInit.splice(0).forEach(fn=>fn());
-};
-function mountYouTubeBg(container, videoId){
-  const origin = encodeURIComponent(location.origin);
-  const nativeSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&vq=hd1080`;
-  const apiSrc = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&vq=hd1080&enablejsapi=1&origin=${origin}`;
-  const ifr = document.createElement('iframe');
-  ifr.src = apiSrc;
-  ifr.setAttribute('allow','autoplay; fullscreen; picture-in-picture');
-  ifr.loading = 'lazy';
-  container.appendChild(ifr);
-
-  let handled = false;
-  const fallbackTimer = setTimeout(()=>{ if(!handled){ handled = true; ifr.src = nativeSrc; } }, 3500);
-
-  function tryInit(){
-    try{
-      new YT.Player(ifr, {
-        events: {
-          onReady: function(e){
-            handled = true;
-            clearTimeout(fallbackTimer);
-            e.target.mute();
-            e.target.playVideo();
-          },
-          onStateChange: function(e){
-            if(e.data === YT.PlayerState.ENDED){
-              e.target.seekTo(0);
-              e.target.playVideo();
-            }
-          },
-          onError: function(){ if(!handled){ handled = true; ifr.src = nativeSrc; } }
-        }
-      });
-    }catch(err){ if(!handled){ handled = true; ifr.src = nativeSrc; } }
-  }
-  if(ytApiReady && window.YT && YT.Player) tryInit(); else ytPendingInit.push(tryInit);
-  return ifr;
-}
-function mountVideoBg(container, url){
-  const v = parseVideo(url);
-  if(!v) return null;
-  if(v.provider==='youtube') return mountYouTubeBg(container, v.id);
-  const src = bgEmbedSrc(url);
-  const ifr = document.createElement('iframe');
-  ifr.src = src;
-  ifr.setAttribute('allow','autoplay; fullscreen; picture-in-picture');
-  ifr.loading = 'lazy';
-  container.appendChild(ifr);
-  return ifr;
-}
-
-function playEmbedSrc(url){
-  const v = parseVideo(url);
-  if(!v) return null;
-  if(v.provider==='vimeo') return `https://player.vimeo.com/video/${v.id}?autoplay=1&title=0&byline=0&portrait=0`;
-  if(v.provider==='youtube') return `https://www.youtube.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0`;
-  return v.id;
-}
-
-async function loadData(){
-  const res = await fetch('data.json', { cache:'no-store' });
-  if(!res.ok) throw new Error('data.json not ok');
-  state = await res.json();
-}
-
-/* ---------- hero: título ---------- */
-function setupHeroTitle(){
-  const el = document.getElementById('heroTitle');
-  const text = (state.hero && state.hero.title) || '';
-  el.innerHTML = text.split(' ').map((w,i)=>`<span class="word"><span class="word-inner" style="transition-delay:${i*55}ms">${escapeHtml(w)}</span></span>`).join(' ');
-  document.getElementById('heroSubtitle').textContent = (state.hero && state.hero.subtitle) || '';
-}
-
-/* ---------- hero: reel destacado ---------- */
-function setupHeroReel(){
-  const featured = (state.projects||[]).find(p=>p.featured && p.video) || (state.projects||[]).find(p=>p.video);
-  const screen = document.getElementById('heroScreen');
-  if(featured && featured.video){
-    screen.innerHTML = '';
-    const ifr = mountVideoBg(screen, featured.video);
-    if(ifr) ifr.title = featured.title;
-    document.getElementById('heroReelCaption').textContent = featured.title;
-  } else {
-    screen.innerHTML = `<div class="noplay mono">Sin señal</div>`;
-  }
-}
-
-/* ---------- ticker ---------- */
-function setupTicker(){
-  const items = (state.skills||[]).map(s=>s.name).concat(['Motion Graphics','After Effects','Rigging con expresiones','Motion UI','Disponible para freelance']);
-  const html = items.map(t=>`<span class="t-item">${escapeHtml(t)}<span class="sep">✦</span></span>`).join('');
-  document.getElementById('tickerTrack').innerHTML = html + html;
-}
-
-/* ---------- trabajo: índice interactivo ---------- */
-function renderWorkIndex(){
-  const projects = (state.projects||[]).slice();
-  const listEl = document.getElementById('workList');
-  listEl.innerHTML = projects.map((p,i)=>`
-    <a href="#" class="work-row reveal" style="transition-delay:${Math.min(i,6)*45}ms" data-index="${i}">
-      <span class="work-row-num mono">${String(i+1).padStart(2,'0')}</span>
-      <span class="work-row-title">${escapeHtml(p.title)}</span>
-      <span class="work-row-cat mono">${escapeHtml(p.cat||'')}</span>
-      <span class="work-row-tags mono">${escapeHtml((p.tags||[]).slice(0,2).join(' · '))}</span>
-      <span class="work-row-arrow" aria-hidden="true">↗</span>
-    </a>`).join('');
-
-  listEl.querySelectorAll('.work-row').forEach((row,i)=>{
-    const p = projects[i];
-    row.dataset.img = p.img || '';
-    row.dataset.orientation = p.orientation || 'horizontal';
-    row.addEventListener('click', e=>{ e.preventDefault(); if(p.video) openModal(p.video, p.title); });
-  });
-
-  const upcoming = (state.upcoming||[]);
-  const upEl = document.getElementById('workUpcoming');
-  if(upcoming.length){
-    upEl.innerHTML = `<div class="work-upcoming-head mono">En producción</div>` + upcoming.map(u=>`
-      <div class="work-upcoming-row reveal">
-        <span class="dot"></span>
-        <span class="wu-title">${escapeHtml(u.title)}</span>
-        <span class="wu-cat mono">${escapeHtml(u.cat||'')}</span>
-        <span class="wu-eta mono">${escapeHtml(u.eta||'Próximamente')}</span>
-      </div>`).join('');
-  }
-}
-
-/* ---------- vista previa flotante que sigue al cursor ---------- */
-function bindWorkPreview(){
-  const list = document.getElementById('workList');
-  const preview = document.getElementById('workPreview');
-  const mediaEl = document.getElementById('workPreviewMedia');
-  if(!list || !preview) return;
-  const hoverCapable = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if(!hoverCapable) return;
-
-  let targetX=0, targetY=0, curX=0, curY=0, raf=null, running=false;
-  function loop(){
-    curX += (targetX-curX)*0.2; curY += (targetY-curY)*0.2;
-    preview.style.transform = `translate(${curX}px, ${curY}px)`;
-    if(running) raf = requestAnimationFrame(loop);
-  }
-  list.addEventListener('mousemove', e=>{
-    targetX = e.clientX + 26; targetY = e.clientY - 100;
-  });
-  list.querySelectorAll('.work-row').forEach(row=>{
-    row.addEventListener('mouseenter', ()=>{
-      const img = row.dataset.img;
-      const orientation = row.dataset.orientation;
-      preview.classList.toggle('is-vertical', orientation==='vertical');
-      const titleTxt = row.querySelector('.work-row-title').textContent;
-      mediaEl.innerHTML = img ? `<img src="${escapeAttr(img)}" alt="">` : `<div class="work-preview-empty mono">${escapeHtml(titleTxt)}</div>`;
-      preview.classList.add('is-visible');
-      if(!running){ running = true; loop(); }
-    });
-    row.addEventListener('mouseleave', ()=>{ preview.classList.remove('is-visible'); });
-  });
-  list.addEventListener('mouseleave', ()=>{ preview.classList.remove('is-visible'); running=false; if(raf) cancelAnimationFrame(raf); });
-}
-
-/* ---------- reels en loop ---------- */
-function renderReels(){
-  const grid = document.getElementById('reelGrid');
-  if(!grid) return;
-  const vertical = (state.projects||[]).filter(p=>p.orientation==='vertical' && p.video);
-  if(!vertical.length){ grid.closest('section').classList.add('hidden'); return; }
-  grid.innerHTML = vertical.map(p=>`
-    <div class="reel-card">
-      <div class="reel-body" data-video="${escapeAttr(p.video)}">
-        <div class="reel-loop-tag"><span class="dot"></span>Loop</div>
-        <div class="reel-placeholder mono">Cargando…</div>
-        <div class="reel-overlay">
-          <div class="reel-overlay-inner">
-            <span class="reel-overlay-title">${escapeHtml(p.title)}</span>
-            <span class="reel-overlay-cat mono">${escapeHtml(p.cat||'Reel')}</span>
-          </div>
-        </div>
-      </div>
-    </div>`).join('');
-
-  const bodies = grid.querySelectorAll('.reel-body[data-video]');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        const el = entry.target;
-        if(!el.dataset.loaded){
-          const ph = el.querySelector('.reel-placeholder');
-          if(ph) ph.remove();
-          mountVideoBg(el, el.dataset.video);
-          el.dataset.loaded = '1';
-        }
-        io.unobserve(el);
-      }
-    });
-  }, { rootMargin:'200px', threshold:0.1 });
-  bodies.forEach(b=>io.observe(b));
-}
-
-/* ---------- modal ---------- */
-function openModal(videoUrl, title){
-  const overlay = document.getElementById('modalOverlay');
-  const media = document.getElementById('modalMedia');
-  const src = playEmbedSrc(videoUrl);
-  media.innerHTML = `<iframe src="${escapeAttr(src)}" title="${escapeAttr(title||'')}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-  overlay.classList.add('open');
-  document.body.classList.add('menu-locked');
-}
-function closeModal(){
-  document.getElementById('modalOverlay').classList.remove('open');
-  document.getElementById('modalMedia').innerHTML = '';
-  document.body.classList.remove('menu-locked');
-}
-document.getElementById('modalClose').addEventListener('click', closeModal);
-document.getElementById('modalOverlay').addEventListener('click', e=>{ if(e.target.id==='modalOverlay') closeModal(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
-
-/* ---------- servicios: tarjetas spotlight ---------- */
-const serviceIcons = {
-  reel: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M9 9l6 3-6 3z" fill="currentColor" stroke="none"/></svg>`,
-  cursor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3l14 8-6 1.5L11 20z"/></svg>`,
-  spark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M5 19l4-4M15 9l4-4"/></svg>`,
-  cube: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 22V12"/></svg>`
-};
-function renderServices(){
-  document.getElementById('serviceGrid').innerHTML = (state.services||[]).map((s,i)=>`
-    <div class="service-card reveal" style="transition-delay:${i*70}ms">
-      <span class="service-num mono">0${i+1}</span>
-      <div class="service-icon">${serviceIcons[s.icon]||serviceIcons.spark}</div>
-      <h3>${escapeHtml(s.title)}</h3>
-      <p>${escapeHtml(s.desc||'')}</p>
-    </div>`).join('');
-}
-function bindSpotlight(){
-  document.querySelectorAll('.service-card').forEach(card=>{
-    card.addEventListener('mousemove', e=>{
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX-r.left)+'px');
-      card.style.setProperty('--my', (e.clientY-r.top)+'px');
-    });
-  });
-}
-
-/* ---------- proceso ---------- */
-function renderProcess(){
-  document.getElementById('chainList').innerHTML = (state.process||[]).map((s,i)=>`
-    <div class="chain-step reveal" style="transition-delay:${i*90}ms">
-      <div class="chain-node mono">${escapeHtml(s.step||String(i+1).padStart(2,'0'))}</div>
-      <div class="chain-title">${escapeHtml(s.title)}</div>
-      <div class="chain-desc">${escapeHtml(s.desc||'')}</div>
-    </div>`).join('');
-}
-
-/* ---------- stats ---------- */
-function renderStats(){
-  document.getElementById('statsStrip').innerHTML = (state.stats||[]).map((s,i)=>`
-    <div class="stat-cell reveal" style="transition-delay:${i*70}ms">
-      <div class="stat-value mono" data-count="${escapeAttr(s.value)}">0</div>
-      <div class="stat-label">${escapeHtml(s.label)}</div>
-    </div>`).join('');
-}
-function bindStatCounters(){
-  const cells = document.querySelectorAll('.stat-value');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(!entry.isIntersecting) return;
-      const el = entry.target;
-      const raw = el.dataset.count || '0';
-      const m = raw.match(/^([\d.]+)(.*)$/);
-      if(!m){ el.textContent = raw; io.unobserve(el); return; }
-      const target = parseFloat(m[1]); const suffix = m[2] || '';
-      const isInt = Number.isInteger(target);
-      let start = null; const dur = 1100;
-      function step(ts){
-        if(!start) start = ts;
-        const p = Math.min((ts-start)/dur, 1);
-        const eased = 1 - Math.pow(1-p, 3);
-        const val = target*eased;
-        el.textContent = (isInt ? Math.round(val) : val.toFixed(1)) + suffix;
-        if(p<1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-      io.unobserve(el);
-    });
-  }, { threshold:0.5 });
-  cells.forEach(c=>io.observe(c));
-}
-
-/* ---------- herramientas: barras animadas ---------- */
-const gradeConf = {
-  'grade-a': { pct:95, color:'var(--green)' },
-  'grade-b': { pct:78, color:'var(--green)' },
-  'grade-c': { pct:58, color:'var(--yellow)' },
-  'grade-d': { pct:40, color:'var(--yellow)' }
-};
-function renderTools(){
-  document.getElementById('toolsList').innerHTML = (state.tools||[]).map((t,i)=>{
-    const conf = gradeConf[t.grade] || gradeConf['grade-c'];
-    return `
-    <div class="tool-row reveal" style="--tool-pct:${conf.pct}%; --tool-color:${conf.color}; transition-delay:${i*70}ms">
-      <div class="tool-top"><span class="tool-name">${escapeHtml(t.name)}</span><span class="tool-detail">${escapeHtml(t.detail||'')}</span></div>
-      <div class="tool-track"><div class="tool-fill"></div></div>
-    </div>`;
-  }).join('');
-}
-function bindToolFills(){
-  const rows = document.querySelectorAll('.tool-row');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); } });
-  }, { threshold:0.3 });
-  rows.forEach(r=>io.observe(r));
-}
-function bindChainNodes(){
-  const steps = document.querySelectorAll('.chain-step');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('in-view'); } });
-  }, { threshold:0.4 });
-  steps.forEach(s=>io.observe(s));
-}
-
-/* ---------- sobre mí ---------- */
-function renderAbout(){
-  document.getElementById('aboutText').textContent = (state.about && state.about.text) || '';
-  document.getElementById('skillsList').innerHTML = (state.skills||[]).map(s=>`<span>${escapeHtml(s.name)}${s.val?' · '+escapeHtml(s.val):''}</span>`).join('');
-  if(state.availability){
-    document.getElementById('statusLine').textContent = state.availability.status || '';
-  }
-}
-
-/* ---------- faq ---------- */
-function renderFaq(){
-  document.getElementById('faqList').innerHTML = (state.faq||[]).map((f,i)=>`
-    <div class="faq-item reveal" style="transition-delay:${i*60}ms">
-      <button class="faq-q" type="button" aria-expanded="false"><span>${escapeHtml(f.q)}</span><span class="plus" aria-hidden="true"></span></button>
-      <div class="faq-a"><p>${escapeHtml(f.a)}</p></div>
-    </div>`).join('');
-  document.querySelectorAll('.faq-item').forEach(item=>{
-    const btn = item.querySelector('.faq-q');
-    const ans = item.querySelector('.faq-a');
-    btn.addEventListener('click', ()=>{
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(other=>{
-        if(other!==item){ other.classList.remove('open'); other.querySelector('.faq-a').style.maxHeight = null; other.querySelector('.faq-q').setAttribute('aria-expanded','false'); }
-      });
-      item.classList.toggle('open', !isOpen);
-      btn.setAttribute('aria-expanded', String(!isOpen));
-      ans.style.maxHeight = !isOpen ? ans.scrollHeight+'px' : null;
-    });
-  });
-}
-
-/* ---------- contacto ---------- */
-function renderContact(){
-  const emailContact = (state.contact||[]).find(c=>/mail/i.test(c.k));
-  const heroLink = document.getElementById('heroEmailLink');
-  if(emailContact){
-    heroLink.href = emailContact.link || ('mailto:'+emailContact.v);
-  } else {
-    heroLink.addEventListener('click', e=>{ e.preventDefault(); document.getElementById('cfName').focus({preventScroll:false}); document.getElementById('contactForm').scrollIntoView({behavior:'smooth', block:'center'}); });
-  }
-  const links = (state.contact||[]);
-  document.getElementById('contactLinks').innerHTML = links.map(c=>`
-    <a href="${c.link?escapeAttr(c.link):'#'}" target="${c.link?'_blank':'_self'}" rel="noopener">
-      <span>${escapeHtml(c.k)} — ${escapeHtml(c.v)}</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-    </a>`).join('');
-  if(state.availability){
-    document.getElementById('ctaText').textContent = state.availability.text || '';
-  }
-  const cvBtn = document.getElementById('heroCvBtn');
-  if(state.cvUrl){ cvBtn.href = state.cvUrl; cvBtn.classList.remove('hidden'); }
-}
-
-document.getElementById('contactForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  const form = e.target;
-  const btn = document.getElementById('cfSubmit');
-  const status = document.getElementById('cfStatus');
-  const endpoint = state && state.formEndpoint;
-  if(!endpoint){ status.textContent = 'Formulario no configurado.'; return; }
-  const original = btn.textContent;
-  btn.disabled = true; btn.textContent = 'Enviando…'; status.textContent = '';
-  try{
-    const res = await fetch(endpoint, { method:'POST', body:new FormData(form), headers:{ 'Accept':'application/json' } });
-    if(res.ok){ status.textContent = 'Mensaje enviado ✓'; form.reset(); }
-    else{ status.textContent = 'No se pudo enviar. Escríbeme directo por email.'; }
-  }catch(err){ status.textContent = 'No se pudo enviar. Escríbeme directo por email.'; }
-  finally{ btn.disabled = false; btn.textContent = original; }
-});
-
-/* ---------- footer ---------- */
-function renderFooter(){
-  document.getElementById('footYear').textContent = new Date().getFullYear();
-  document.getElementById('footName').innerHTML = `© <span>${new Date().getFullYear()}</span> ${escapeHtml(state.footerName||'')}`;
-  const items = [state.footerName||'Motion Design','Disponible para freelance','Motion Graphics','Motion UI','After Effects'];
-  const html = items.map(t=>`<span class="t-item">${escapeHtml(t)}<span class="sep">◆</span></span>`).join('');
-  document.getElementById('footTickerTrack').innerHTML = html + html;
-}
-
-/* ---------- timecode del footer ---------- */
-(function tickTimecode(){
-  const start = performance.now();
-  const footEl = document.getElementById('footTimecode');
-  function tick(){
-    const elapsed = (performance.now()-start)/1000;
-    const h = Math.floor(elapsed/3600), m = Math.floor((elapsed%3600)/60), s = Math.floor(elapsed%60), f = Math.floor((elapsed*24)%24);
-    const str = [h,m,s,f].map(n=>String(n).padStart(2,'0')).join(':');
-    if(footEl) footEl.textContent = str;
-    requestAnimationFrame(tick);
-  }
-  tick();
-})();
-
-/* ---------- reveal on scroll ---------- */
-function bindReveal(){
-  const els = document.querySelectorAll('.reveal:not(.in-view)');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); } });
-  }, { threshold:0.12, rootMargin:'0px 0px -60px 0px' });
-  els.forEach(el=>io.observe(el));
-}
-
-/* ---------- botones magnéticos ---------- */
-function bindMagnetic(){
-  const hoverCapable = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if(!hoverCapable) return;
-  document.querySelectorAll('[data-magnetic]').forEach(el=>{
-    el.addEventListener('mousemove', e=>{
-      const r = el.getBoundingClientRect();
-      const x = e.clientX - r.left - r.width/2;
-      const y = e.clientY - r.top - r.height/2;
-      el.style.transform = `translate(${x*0.22}px, ${y*0.35}px)`;
-    });
-    el.addEventListener('mouseleave', ()=>{ el.style.transform = ''; });
-  });
-}
-
-/* ---------- menú móvil ---------- */
-(function(){
-  const burger = document.getElementById('navBurger');
-  const closeBtn = document.getElementById('navBurgerClose');
-  const menu = document.getElementById('mobileMenu');
-  function setOpen(open){
-    menu.classList.toggle('open', open);
-    burger.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', open?'true':'false');
-    document.body.classList.toggle('menu-locked', open);
-  }
-  burger.addEventListener('click', ()=> setOpen(true));
-  closeBtn.addEventListener('click', ()=> setOpen(false));
-  menu.querySelectorAll('a.mlink').forEach(a=>{
-    a.addEventListener('click', e=>{
-      e.preventDefault();
-      setOpen(false);
-      const target = document.getElementById(a.dataset.target);
-      if(target) setTimeout(()=>target.scrollIntoView({behavior:'smooth'}), 220);
-    });
-  });
-})();
-
-/* ---------- nav activo al hacer scroll ---------- */
-(function(){
-  const ids = ['trabajo','reels','servicios','proceso','sobre-mi','faq','contacto'];
-  const links = document.querySelectorAll('.nav-links a[data-target]');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        links.forEach(l=>l.classList.toggle('active', l.dataset.target===entry.target.id));
-      }
-    });
-  }, { rootMargin:'-96px 0px -70% 0px', threshold:0 });
-  ids.forEach(id=>{ const el = document.getElementById(id); if(el) io.observe(el); });
-})();
-
-(async function init(){
-  try{
-    await loadData();
-    setupHeroTitle();
-    setupHeroReel();
-    setupTicker();
-    renderWorkIndex();
-    renderReels();
-    renderServices();
-    renderProcess();
-    renderStats();
-    renderTools();
-    renderAbout();
-    renderFaq();
-    renderContact();
-    renderFooter();
-    bindReveal();
-    bindStatCounters();
-    bindToolFills();
-    bindChainNodes();
-    bindSpotlight();
-    bindWorkPreview();
-    bindMagnetic();
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{ document.getElementById('hero').classList.add('ready'); }));
-  }catch(e){
-    document.getElementById('errorBanner').classList.remove('hidden');
-    console.error(e);
-  }
-})();
-</script>
+<dialog class="modal" data-modal aria-label="Showreel">
+  <div class="modal-bar"><p data-modal-t>Spot — Folder House</p><button type="button" class="btn btn-sm btn-line" data-close data-i18n="close">Cerrar</button></div>
+  <div class="modal-v" data-modal-v></div>
+</dialog>
+<div class="cur" data-cur aria-hidden="true"><span></span></div>
 </body>
 </html>
