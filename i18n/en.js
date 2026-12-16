@@ -23,7 +23,7 @@ export default {
   priceT: 'Reference prices', priceP: 'Starting prices in Colombian pesos, before VAT, with two rounds of changes included. Every project gets a written quote with price, scope and timeline.',
   from: 'From', perMin: '/ minute', perMonth: '/ month',
   pr1t: 'Reel editing', pr1: 'Up to 60 s: cuts, subtitles and music. With motion graphics, from COP 320,000.', v1: 'COP 130,000',
-  pr2t: 'Video editing', pr2: 'Horizontal videos, interviews, tutorials and YouTube, from 3 to 20 minutes.', v2: 'COP 450,000',
+  pr2t: 'Video editing', pr2: 'Per finished minute: interviews, tutorials, events and YouTube. With graphics and advanced colour, COP 110,000 per minute. 3-minute minimum.', v2: 'COP 70,000',
   pr3t: 'Animated logo', pr3: '3 to 10 s, with sound and a transparent-background version.', v3: 'COP 300,000',
   pr4t: 'Motion graphics for campaigns', pr4: 'Animated flyers, spots and graphic kits for brands and channels.', v4: 'COP 550,000',
   pr5t: 'Explainer and e-learning videos', pr5: 'Per finished minute: icons, infographics, a presenter on green screen or adapting existing courses.', v5: 'COP 170,000',
