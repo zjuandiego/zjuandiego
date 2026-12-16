@@ -184,10 +184,10 @@ function initContact() {
 }
 
 /* ---------- Navegación activa, servicios táctiles, cursor ---------- */
-const PARENT = { reels: 'trabajo', proceso: 'servicios' };
+const PARENT = { reels: 'trabajo', proceso: 'servicios', tarifas: 'servicios' };
 function initNav() {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('[data-nav]').forEach(a => { const on = a.dataset.nav === (PARENT[e.target.id] || e.target.id); a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); }); }), { rootMargin: '-45% 0px -50%' });
-  ['inicio', 'showreel', 'trabajo', 'reels', 'servicios', 'proceso', 'sobre-mi', 'faq', 'contacto'].forEach(id => { const e = document.getElementById(id); if (e) io.observe(e); });
+  ['inicio', 'showreel', 'trabajo', 'reels', 'servicios', 'proceso', 'tarifas', 'sobre-mi', 'faq', 'contacto'].forEach(id => { const e = document.getElementById(id); if (e) io.observe(e); });
   if (!finePointer) {
     const act = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-act', e.isIntersecting)), { rootMargin: '-40% 0px -40%' });
     $$('.serv-l li').forEach(li => act.observe(li));

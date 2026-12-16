@@ -373,6 +373,26 @@ li:is(:hover,.is-act)>.ic-mm .on{transform:scale(1.4,.55)}
   .motion .head-line{display:none}
 }
 
+/* ---------- Tarifas ---------- */
+.price{padding-top:var(--sec)}
+.price-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);justify-content:space-between;align-items:end;gap:1.5rem var(--gap)}
+.price-h p{color:var(--muted-2);font-size:var(--f-lead);line-height:1.45}
+.price h2{max-width:12ch}
+.price-l{margin-top:clamp(2.5rem,5vw,5rem)}
+.price-l li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;padding-block:clamp(1.25rem,2vw,2rem);border-top:1px solid var(--line)}
+.price-l li:last-child{border-bottom:1px solid var(--line)}
+.price-l h3{grid-column:1/6;font-size:clamp(1.3rem,2.2vw,2.3rem);letter-spacing:-.02em}
+.price-l p{grid-column:6/10;color:var(--muted-2);max-width:40ch}
+.price-v{grid-column:10/-1;justify-self:end;text-align:right;white-space:nowrap}
+.price-v small{display:block;margin-bottom:.45rem;font:400 var(--f-xs)/1 var(--mono);text-transform:uppercase;color:var(--muted-2)}
+.price-v b{font:500 clamp(1.3rem,2.2vw,2.3rem)/1 var(--display);letter-spacing:-.02em}
+.price-v i{margin-left:.35em;font-style:normal;font-size:var(--f-s);color:var(--muted-2)}
+.price-l li:hover b{color:var(--brand)}
+.price-f{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem;margin-top:clamp(2rem,3.5vw,3.5rem)}
+.price-f p{color:var(--muted-2);max-width:52ch}
+@media(max-width:900px){.price-h{grid-template-columns:1fr}.price-l li{row-gap:.6rem}.price-l h3{grid-column:1/8}.price-v{grid-column:8/-1}.price-l p{grid-column:1/-1;grid-row:2;max-width:54ch}}
+@media(max-width:520px){.price-l h3,.price-v{grid-column:1/-1}.price-v{grid-row:3;justify-self:start;text-align:left}.price-v small{display:inline;margin:0 .5rem 0 0}}
+
 /* ---------- Sobre mí ---------- */
 .about{padding-top:var(--sec)}
 .about-t{max-width:17ch;font-size:clamp(2.5rem,7.4vw,8.2rem)}
